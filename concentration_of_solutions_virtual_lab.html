@@ -1,0 +1,2641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concentration of Solutions — Interactive Chemistry Virtual Lab</title>
+  <!-- Google Fonts: Inter, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* =========================================================================
+       CSS CUSTOM PROPERTIES & 7 DYNAMIC ENVIRONMENTAL THEMES
+       ========================================================================= */
+    :root {
+      --bg-primary: #0b132b;
+      --bg-secondary: #1c2541;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --card-border: rgba(255, 255, 255, 0.35);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: #e0f2fe;
+      --accent-contrast: #ffffff;
+      --badge-gold: #f59e0b;
+      --header-bg: rgba(15, 23, 42, 0.82);
+      --header-text: #f8fafc;
+    }
+
+    /* Theme 1: Santa Claus with Rudolf */
+    [data-theme="santa"] {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --card-bg: rgba(255, 253, 250, 0.95);
+      --card-border: rgba(220, 38, 38, 0.35);
+      --text-main: #1e1b18;
+      --text-muted: #57534e;
+      --accent: #dc2626;
+      --accent-hover: #b91c1c;
+      --accent-soft: #fee2e2;
+      --accent-contrast: #ffffff;
+      --badge-gold: #eab308;
+      --header-bg: rgba(127, 29, 29, 0.88);
+      --header-text: #fef2f2;
+    }
+
+    /* Theme 2: Snowman Theme */
+    [data-theme="snowman"] {
+      --bg-primary: #bae6fd;
+      --bg-secondary: #e0f2fe;
+      --card-bg: rgba(255, 255, 255, 0.93);
+      --card-border: rgba(56, 189, 248, 0.45);
+      --text-main: #0c4a6e;
+      --text-muted: #0369a1;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+      --accent-soft: #ffedd5;
+      --accent-contrast: #ffffff;
+      --badge-gold: #f59e0b;
+      --header-bg: rgba(12, 74, 110, 0.88);
+      --header-text: #f0f9ff;
+    }
+
+    /* Theme 3: Christmas Chimney and Northern Aurora */
+    [data-theme="aurora"] {
+      --bg-primary: #030712;
+      --bg-secondary: #0f172a;
+      --card-bg: rgba(248, 250, 252, 0.94);
+      --card-border: rgba(16, 185, 129, 0.4);
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --accent-soft: #d1fae5;
+      --accent-contrast: #ffffff;
+      --badge-gold: #fbbf24;
+      --header-bg: rgba(6, 78, 59, 0.88);
+      --header-text: #ecfdf5;
+    }
+
+    /* Theme 4: Rainy Season */
+    [data-theme="rainy"] {
+      --bg-primary: #1e293b;
+      --bg-secondary: #334155;
+      --card-bg: rgba(248, 250, 252, 0.94);
+      --card-border: rgba(14, 165, 233, 0.35);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: #e0f2fe;
+      --accent-contrast: #ffffff;
+      --badge-gold: #f59e0b;
+      --header-bg: rgba(15, 23, 42, 0.88);
+      --header-text: #e0f2fe;
+    }
+
+    /* Theme 5: Typhoon Weather */
+    [data-theme="typhoon"] {
+      --bg-primary: #090d16;
+      --bg-secondary: #1e1b4b;
+      --card-bg: rgba(241, 245, 249, 0.94);
+      --card-border: rgba(99, 102, 241, 0.45);
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: #e0e7ff;
+      --accent-contrast: #ffffff;
+      --badge-gold: #f59e0b;
+      --header-bg: rgba(30, 27, 75, 0.9);
+      --header-text: #eef2ff;
+    }
+
+    /* Theme 6: Dry Season */
+    [data-theme="dry"] {
+      --bg-primary: #7c2d12;
+      --bg-secondary: #d97706;
+      --card-bg: rgba(255, 251, 235, 0.95);
+      --card-border: rgba(217, 119, 6, 0.45);
+      --text-main: #451a03;
+      --text-muted: #78350f;
+      --accent: #c2410c;
+      --accent-hover: #9a3412;
+      --accent-soft: #ffedd5;
+      --accent-contrast: #ffffff;
+      --badge-gold: #d97706;
+      --header-bg: rgba(69, 26, 3, 0.88);
+      --header-text: #fef3c7;
+    }
+
+    /* Theme 7: Wonderful Morning Sun */
+    [data-theme="morning"] {
+      --bg-primary: #0ea5e9;
+      --bg-secondary: #fde68a;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --card-border: rgba(245, 158, 11, 0.45);
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --accent-soft: #fef3c7;
+      --accent-contrast: #ffffff;
+      --badge-gold: #f59e0b;
+      --header-bg: rgba(180, 83, 9, 0.88);
+      --header-text: #fffbeb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.5s ease;
+    }
+
+    /* Dynamic Background Layer */
+    #theme-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #theme-svg-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    /* Glassmorphic Card Styling */
+    .lab-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.28);
+      border-radius: 1.25rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.3s ease;
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+      transition: all 0.2s ease;
+    }
+    .btn-accent:hover:not(:disabled) {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.3);
+    }
+    .btn-accent:active:not(:disabled) {
+      transform: translateY(0);
+    }
+    .btn-accent:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Draggable Solute Boat (Multi-device Pointer Events ready) */
+    #solute-draggable {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    #solute-draggable:active,
+    #solute-draggable.dragging {
+      cursor: grabbing;
+      z-index: 50;
+      box-shadow: 0 22px 38px rgba(0, 0, 0, 0.32);
+    }
+
+    /* Beaker Dropzone Highlight */
+    #beaker-dropzone {
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+    #beaker-dropzone.drop-hover {
+      transform: scale(1.04);
+      filter: drop-shadow(0 0 18px rgba(14, 165, 233, 0.65));
+    }
+
+    /* Liquid Wave & Particle Animations */
+    @keyframes waveShift {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(-14px); }
+      100% { transform: translateX(0); }
+    }
+    .liquid-wave {
+      animation: waveShift 3.2s ease-in-out infinite;
+    }
+
+    @keyframes liquidSwirl {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(4deg) scale(1.03); }
+      50% { transform: rotate(0deg) scale(1); }
+      75% { transform: rotate(-4deg) scale(1.03); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+    .beaker-swirling {
+      animation: liquidSwirl 0.45s ease-in-out 3;
+    }
+
+    @keyframes stirRodSpin {
+      0% { transform: translateX(-14px) rotate(-10deg); }
+      50% { transform: translateX(14px) rotate(10deg); }
+      100% { transform: translateX(-14px) rotate(-10deg); }
+    }
+    .stirring-active {
+      animation: stirRodSpin 0.55s ease-in-out 3;
+    }
+
+    @keyframes dissolveParticle {
+      0% { transform: translateY(-25px) scale(1); opacity: 1; }
+      70% { transform: translateY(35px) scale(0.75); opacity: 0.85; }
+      100% { transform: translateY(65px) scale(0.1); opacity: 0; }
+    }
+    .dissolve-dot {
+      animation: dissolveParticle 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes bubbleRise {
+      0% { transform: translateY(0) scale(0.6); opacity: 0.85; }
+      100% { transform: translateY(-72px) scale(1.2); opacity: 0; }
+    }
+    .solution-bubble {
+      animation: bubbleRise 1.2s ease-out forwards;
+    }
+    .dissolve-dot {
+      animation: dissolveParticle 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Santa Sleigh Glide Animation */
+    @keyframes santaGlide {
+      0% { transform: translateX(-280px) translateY(0px); }
+      50% { transform: translateX(50vw) translateY(-14px); }
+      100% { transform: translateX(calc(100vw + 280px)) translateY(0px); }
+    }
+    .santa-sleigh-anim {
+      animation: santaGlide 24s linear infinite;
+    }
+
+    /* Aurora Shimmer */
+    @keyframes auroraPulse {
+      0%, 100% { opacity: 0.55; transform: scaleY(1) skewX(-6deg); }
+      50% { opacity: 0.9; transform: scaleY(1.15) skewX(6deg); }
+    }
+    .aurora-wave {
+      animation: auroraPulse 7s ease-in-out infinite;
+    }
+
+    /* Sunbeam Slow Rotate */
+    @keyframes sunSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .sun-rays-spin {
+      transform-origin: center;
+      animation: sunSpin 60s linear infinite;
+    }
+
+    /* Focus rings for Keyboard Accessibility */
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body data-theme="aurora">
+  <!-- Full-Viewport Animated Environmental Canvas & SVG Layer -->
+  <canvas id="theme-canvas" aria-hidden="true"></canvas>
+  <div id="theme-svg-overlay" aria-hidden="true"></div>
+
+  <!-- Top Navigation & Control Bar -->
+  <header class="sticky top-0 z-40 border-b border-white/15 backdrop-blur-md transition-colors duration-300" style="background: var(--header-bg); color: var(--header-text);">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Landing Page Back Link -->
+      <div class="flex items-center gap-3">
+        <a href="./index.html" id="landing-back-link" title="Return to Landing Page" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-semibold transition border border-white/15">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          <span>Landing Page</span>
+        </a>
+        <div>
+          <h1 class="font-display font-extrabold text-base sm:text-lg tracking-tight leading-tight flex items-center gap-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            Concentration of Solutions Lab
+          </h1>
+          <p class="text-[11px] sm:text-xs opacity-80 hidden sm:block">Interactive Virtual Chemistry Simulator • % w/v • Molarity • Normality</p>
+        </div>
+      </div>
+
+      <!-- Theme Selector, Audio Controls & Save/Load -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- 7 Configurable Themes Dropdown -->
+        <div class="flex items-center gap-1.5 bg-white/10 px-2.5 py-1.5 rounded-xl border border-white/15">
+          <label for="theme-selector" class="text-xs font-semibold opacity-90 hidden md:inline">Theme:</label>
+          <select id="theme-selector" aria-label="Select Lab Environment Theme" class="bg-transparent text-xs sm:text-sm font-semibold focus:outline-none cursor-pointer pr-1">
+            <option value="santa" class="text-slate-900">🎅 Santa Claus with Rudolf</option>
+            <option value="snowman" class="text-slate-900">⛄ Snowman Theme</option>
+            <option value="aurora" class="text-slate-900" selected>🌌 Christmas Chimney & Northern Aurora</option>
+            <option value="rainy" class="text-slate-900">🌧️ Rainy Season</option>
+            <option value="typhoon" class="text-slate-900">🌀 Typhoon Weather</option>
+            <option value="dry" class="text-slate-900">🏜️ Dry Season</option>
+            <option value="morning" class="text-slate-900">🌅 Wonderful Morning Sun</option>
+          </select>
+        </div>
+
+        <!-- Speaker / Sound Output Toggle -->
+        <button id="toggle-sound-btn" type="button" aria-pressed="true" title="Toggle Speaker Audio Effects" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-semibold transition">
+          <span id="sound-icon">🔊</span>
+          <span class="hidden sm:inline" id="sound-label">Sound On</span>
+        </button>
+
+        <!-- Read-Aloud Screen Reader Helper -->
+        <button id="read-aloud-btn" type="button" title="Speak Current Instructions & Prompt via Speaker" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-semibold transition">
+          <span>🗣️</span>
+          <span class="hidden md:inline">Read Prompt</span>
+        </button>
+
+        <!-- Save Progress Button (Strictly enabled ONLY right after completing a Part) -->
+        <button id="save-progress-btn" type="button" disabled title="Complete current part to enable saving" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500 text-white font-semibold text-xs sm:text-sm shadow transition disabled:opacity-40 disabled:cursor-not-allowed">
+          <span>💾</span>
+          <span>Save Progress</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Status / Notification Banner (Replaces alert()) -->
+  <div id="toast-banner" role="status" aria-live="polite" class="fixed bottom-4 right-4 z-50 max-w-md transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div id="toast-content" class="px-4 py-3 rounded-2xl shadow-2xl border border-white/20 bg-slate-900 text-white text-sm font-medium flex items-center gap-3">
+      <span id="toast-icon" class="text-lg">ℹ️</span>
+      <span id="toast-message">Notification</span>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 py-6 sm:py-8">
+
+    <!-- =====================================================================
+         STAGE 1: STUDENT REGISTRATION, SELFIE CAPTURE & LOAD PROGRESS
+         ===================================================================== -->
+    <section id="setup-stage" class="lab-card p-5 sm:p-8 max-w-4xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200/80">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2" style="background: var(--accent-soft); color: var(--accent);">
+            Interactive Chemistry Assessment
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">Student Lab Check-In</h2>
+          <p class="text-sm mt-1" style="color: var(--text-muted);">
+            Enter your student details and capture a selfie for your official lab certificate, or load a saved progress file.
+          </p>
+        </div>
+
+        <!-- Load Saved Progress File Picker -->
+        <div class="shrink-0">
+          <label for="load-progress-input" class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 border-dashed border-slate-300 hover:border-slate-500 bg-slate-50/80 hover:bg-slate-100 text-slate-800 text-xs sm:text-sm font-bold transition">
+            <span>📂</span>
+            <span>Load Saved Progress (.json)</span>
+          </label>
+          <input id="load-progress-input" type="file" accept=".json,application/json" class="hidden" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mt-6">
+        <!-- Left Column: Student Form -->
+        <div class="lg:col-span-6 space-y-5">
+          <div>
+            <label for="student-name" class="block text-sm font-bold mb-1.5">Student Full Name <span class="text-red-500">*</span></label>
+            <input id="student-name" type="text" placeholder="e.g., Maria Clara Santos" autocomplete="name" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-medium shadow-sm focus:border-sky-500 transition" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="student-grade" class="block text-sm font-bold mb-1.5">Grade Level <span class="text-red-500">*</span></label>
+              <select id="student-grade" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold shadow-sm cursor-pointer">
+                <option value="Grade 10">Grade 10</option>
+                <option value="Grade 11">Grade 11</option>
+                <option value="Grade 12" selected>Grade 12</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="student-section" class="block text-sm font-bold mb-1.5">Section <span class="text-red-500">*</span></label>
+              <select id="student-section" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold shadow-sm cursor-pointer">
+                <option value="Kings">Kings</option>
+                <option value="Ezra">Ezra</option>
+                <option value="Chronicles">Chronicles</option>
+                <option value="Daniel">Daniel</option>
+                <option value="Ezekiel">Ezekiel</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Assessment Overview Box -->
+          <div class="p-4 rounded-2xl bg-slate-100/90 border border-slate-200 space-y-2 text-xs sm:text-sm">
+            <h3 class="font-bold text-slate-800 flex items-center gap-2">
+              <span>🧪</span> Lab Structure & Grading Rubric (9 Points Total)
+            </h3>
+            <ul class="space-y-1 text-slate-600 pl-1">
+              <li>• <strong>Part 1 (3 pts):</strong> Percent Weight by Volume (<code>% w/v</code>)</li>
+              <li>• <strong>Part 2 (3 pts):</strong> Molar Concentration / Molarity (<code>M</code>)</li>
+              <li>• <strong>Part 3 (3 pts):</strong> Equivalent Concentration / Normality (<code>N</code>)</li>
+              <li>• <strong>Passing Score:</strong> At least <strong>7 / 9</strong> • <strong>Master Badge:</strong> Perfect <strong>9 / 9</strong></li>
+              <li>• <strong>Input Support:</strong> Mouse, Touch Screen, Stylus/Pen, and Keyboard</li>
+            </ul>
+          </div>
+
+          <!-- Local Database Stats Preview -->
+          <div class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold">
+            <span>📊 Device Completion History:</span>
+            <span id="setup-db-count" class="font-mono font-bold">0 times completed</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Webcam Selfie Capture -->
+        <div class="lg:col-span-6 flex flex-col justify-between bg-slate-50/90 p-5 rounded-2xl border border-slate-200">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label class="text-sm font-bold text-slate-800">Student Lab Selfie (For Certificate)</label>
+              <span id="selfie-status-pill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700">Ready</span>
+            </div>
+
+            <!-- Camera / Preview Viewport -->
+            <div class="relative w-full aspect-[4/3] bg-slate-900 rounded-2xl overflow-hidden border-2 border-slate-300 shadow-inner flex items-center justify-center">
+              <video id="webcam-video" autoplay playsinline muted class="w-full h-full object-cover transform -scale-x-100 hidden"></video>
+              <img id="selfie-preview-img" alt="Captured Student Selfie" class="w-full h-full object-cover hidden" />
+              <div id="camera-placeholder" class="text-center p-6 text-slate-300">
+                <div class="text-4xl mb-2">📸</div>
+                <p class="text-xs sm:text-sm font-medium">Click <strong>"Start Camera"</strong> to take a selfie, or upload/generate an avatar below.</p>
+              </div>
+            </div>
+            <canvas id="selfie-capture-canvas" class="hidden"></canvas>
+          </div>
+
+          <!-- Camera Action Buttons -->
+          <div class="mt-4 space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+              <button id="start-camera-btn" type="button" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
+                <span>🎥</span> Start Camera
+              </button>
+              <button id="take-selfie-btn" type="button" disabled class="px-3 py-2.5 rounded-xl btn-accent text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5">
+                <span>📸</span> Take Selfie
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <label for="upload-selfie-input" class="cursor-pointer px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                <span>🖼️</span> Upload Photo
+              </label>
+              <input id="upload-selfie-input" type="file" accept="image/*" class="hidden" />
+              <button id="generate-avatar-btn" type="button" class="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                <span>✨</span> Monogram Avatar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Enter Lab CTA -->
+      <div class="mt-8 pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-slate-600">
+          Note: Saving progress to your device becomes available immediately after completing each Part (Part 1, Part 2, and Part 3).
+        </p>
+        <button id="begin-lab-btn" type="button" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl btn-accent font-display font-extrabold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2">
+          <span>Enter Virtual Chemistry Lab</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         STAGE 2: INTERACTIVE SOLUTION SIMULATOR & 3-PART ASSESSMENT
+         ===================================================================== -->
+    <section id="lab-stage" class="hidden space-y-6">
+      <!-- Top Student HUD & Part Progress Tracker -->
+      <div class="lab-card p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <img id="hud-avatar" alt="Student Avatar" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-cover border-2 border-white shadow" />
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 id="hud-student-name" class="font-display font-extrabold text-base sm:text-lg leading-none">Student Name</h2>
+              <span id="hud-grade-section" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-800">Grade 12 • Kings</span>
+            </div>
+            <p id="hud-part-subtitle" class="text-xs sm:text-sm font-semibold mt-1" style="color: var(--accent);">
+              Part 1 of 3: Concentration in Percent Weight by Volume (% w/v)
+            </p>
+          </div>
+        </div>
+
+        <!-- 3-Part Score Pills & Total Score -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div id="pill-part-1" class="px-3 py-1 rounded-xl text-xs font-bold border bg-sky-100 text-sky-900 border-sky-300">
+            Part 1: 0/3
+          </div>
+          <div id="pill-part-2" class="px-3 py-1 rounded-xl text-xs font-bold border bg-slate-100 text-slate-600 border-slate-300 opacity-65">
+            Part 2: 0/3
+          </div>
+          <div id="pill-part-3" class="px-3 py-1 rounded-xl text-xs font-bold border bg-slate-100 text-slate-600 border-slate-300 opacity-65">
+            Part 3: 0/3
+          </div>
+          <div class="px-3.5 py-1.5 rounded-xl bg-slate-900 text-white font-mono text-xs sm:text-sm font-extrabold">
+            Total: <span id="hud-total-score">0</span> / 9
+          </div>
+        </div>
+      </div>
+
+      <!-- Part Completion Checkpoint Banner (Appears ONLY right after finishing a Part) -->
+      <div id="part-checkpoint-banner" class="hidden lab-card p-6 border-2 border-emerald-400 bg-emerald-50/95 text-slate-900">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-5">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-3xl shadow-lg shrink-0">
+              🏅
+            </div>
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Part Completed • Checkpoint Unlocked</span>
+              <h3 id="checkpoint-title" class="font-display text-xl font-extrabold text-slate-900">Part 1 Completed!</h3>
+              <p id="checkpoint-desc" class="text-xs sm:text-sm text-slate-700 mt-0.5">
+                You earned your Part Badge! You may now save your progress file to your device before continuing.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 w-full md:w-auto justify-end">
+            <div id="checkpoint-badge-preview" class="shrink-0"></div>
+            <button id="checkpoint-save-btn" type="button" class="px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow transition flex items-center gap-1.5">
+              <span>💾</span> Save Progress Now
+            </button>
+            <button id="checkpoint-next-btn" type="button" class="px-5 py-3 rounded-xl btn-accent text-xs sm:text-sm font-extrabold shadow">
+              Continue to Next Part →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Simulator + Problem Grid: QUESTION FIRST, SIMULATION SECOND -->
+      <div id="active-workspace-grid" class="space-y-6">
+        <!-- 1. QUESTION / PROBLEM CARD FIRST (AT THE TOP) -->
+        <div class="lab-card p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/80">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="run-badge" class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-slate-900 text-white">
+                PART 1 • RUN 1 OF 3
+              </span>
+              <span id="part-tag" class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider" style="background: var(--accent-soft); color: var(--accent);">
+                Part 1 • % w/v
+              </span>
+            </div>
+            <span class="text-xs font-semibold text-slate-500">Step 1: Read Problem → Step 2: Encode Mass & Volume → Step 3: Mix & Solve</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mt-4 items-stretch">
+            <!-- Generated Word Problem (Primary Focus) -->
+            <div class="lg:col-span-8 flex flex-col justify-between bg-white/90 p-4 sm:p-5 rounded-2xl border-2 border-slate-200 shadow-sm">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-sky-700">Laboratory Problem Statement</h3>
+                  <span id="given-conversion-hint" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">
+                    1 L = 1,000 mL
+                  </span>
+                </div>
+                <p id="question-prompt" class="text-sm sm:text-base font-semibold leading-relaxed text-slate-900">
+                  Loading laboratory scenario...
+                </p>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="font-semibold text-slate-700">
+                  Solute Reference: <strong id="ref-compound-full" class="font-mono text-slate-900">NaCl (58.44 g/mol)</strong>
+                </span>
+                <span id="ref-equiv-badge" class="hidden px-2.5 py-0.5 rounded-md bg-indigo-100 text-indigo-900 font-mono font-bold">
+                  Equivalents (n) = 1 eq/mol
+                </span>
+              </div>
+            </div>
+
+            <!-- Governing Formula Guide -->
+            <div id="formula-card" class="lg:col-span-4 p-4 rounded-2xl bg-slate-900 text-slate-100 font-mono text-xs flex flex-col justify-between">
+              <div>
+                <div class="text-[10px] uppercase tracking-wider text-slate-400 mb-1.5">Governing Equation</div>
+                <div id="formula-text" class="text-emerald-300 font-bold text-sm leading-snug">% w/v = (Mass of Solute [g] / Volume [mL]) × 100</div>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-slate-700/80 text-[11px] text-slate-300 space-y-1">
+                <div>• Encode <strong>Mass (g)</strong>, <strong>Vol (mL)</strong> & <strong>Vol (L)</strong></div>
+                <div>• Round final answer to <strong>2 decimal places</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. INTERACTIVE SOLUTION SIMULATOR SECOND -->
+        <div class="lab-card p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/80">
+            <div>
+              <h3 class="font-display font-extrabold text-lg sm:text-xl">Interactive Solution Preparation Simulator</h3>
+              <p class="text-xs text-slate-600">Encode all mass and volume values from the problem above, verify unit conversions, then drag the solute into the solvent.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="toggle-keypad-btn" type="button" aria-pressed="false" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+                <span>🔢</span>
+                <span>Touch / Pen Keypad</span>
+              </button>
+              <span id="sim-state-tag" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">
+                Step 1: Encode Mass & Volume
+              </span>
+            </div>
+          </div>
+
+          <!-- STUDENT-ENCODED MASS & VOLUME INPUTS + OPTIONAL TOUCH/PEN KEYPAD -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+            <div id="encoding-inputs-wrapper" class="lg:col-span-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <!-- Student Input 1: Mass in grams (g) -->
+              <div class="p-3.5 rounded-2xl bg-slate-900 text-white border border-slate-700 focus-within:border-amber-400 transition">
+                <div class="flex items-center justify-between">
+                  <label for="encode-mass-g" class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">Encode Mass (g) *</label>
+                  <span id="status-mass-g" class="text-xs font-mono text-slate-400">g</span>
+                </div>
+                <input id="encode-mass-g" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0.00" class="encode-field mt-1.5 w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-600 text-amber-300 font-mono text-lg font-extrabold focus:outline-none focus:border-amber-400" />
+                <div class="text-[11px] text-slate-400 mt-1">Solute mass in grams</div>
+              </div>
+
+              <!-- Student Input 2: Volume in Milliliters (mL) -->
+              <div class="p-3.5 rounded-2xl bg-slate-900 text-white border border-slate-700 focus-within:border-sky-400 transition">
+                <div class="flex items-center justify-between">
+                  <label for="encode-vol-ml" class="text-[11px] uppercase tracking-wider text-sky-300 font-bold">Encode Volume (mL) *</label>
+                  <span id="status-vol-ml" class="text-xs font-mono text-slate-400">mL</span>
+                </div>
+                <input id="encode-vol-ml" type="number" step="0.1" min="0" inputmode="decimal" placeholder="0.0" class="encode-field mt-1.5 w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-600 text-sky-300 font-mono text-lg font-extrabold focus:outline-none focus:border-sky-400" />
+                <div class="text-[11px] text-slate-400 mt-1">Solution volume in mL</div>
+              </div>
+
+              <!-- Student Input 3: Volume in Liters (L) -->
+              <div class="p-3.5 rounded-2xl bg-slate-900 text-white border border-slate-700 focus-within:border-cyan-400 transition">
+                <div class="flex items-center justify-between">
+                  <label for="encode-vol-l" class="text-[11px] uppercase tracking-wider text-cyan-300 font-bold">Encode Volume (L) *</label>
+                  <span id="status-vol-l" class="text-xs font-mono text-slate-400">L</span>
+                </div>
+                <input id="encode-vol-l" type="number" step="0.001" min="0" inputmode="decimal" placeholder="0.000" class="encode-field mt-1.5 w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-600 text-cyan-300 font-mono text-lg font-extrabold focus:outline-none focus:border-cyan-400" />
+                <div class="text-[11px] text-slate-400 mt-1">Convert: L = mL ÷ 1000</div>
+              </div>
+
+              <!-- Given Compound Molecular Mass Reference Card -->
+              <div class="p-3.5 rounded-2xl bg-slate-900 text-white border border-slate-700 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] uppercase tracking-wider text-emerald-300 font-bold">Molecular Mass</span>
+                  <span class="text-xs font-mono text-slate-400">g/mol</span>
+                </div>
+                <div id="readout-molar-mass" class="font-mono text-xl font-extrabold text-emerald-400 my-1.5">58.44 g/mol</div>
+                <div id="encoding-validation-msg" class="text-[11px] font-semibold text-amber-300">
+                  Awaiting student input...
+                </div>
+              </div>
+            </div>
+
+            <!-- Toggleable On-Screen Numeric Keypad for Touch, Pen/Stylus & Mouse -->
+            <div id="onscreen-keypad-panel" class="hidden lg:col-span-4 p-3.5 rounded-2xl bg-slate-800 text-white border border-slate-700 shadow-lg">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-slate-200">Numeric Keypad (<span id="active-keypad-target" class="text-amber-300 font-mono">Mass g</span>)</span>
+                <button id="close-keypad-btn" type="button" class="text-xs text-slate-400 hover:text-white px-1.5">✕</button>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 font-mono text-sm font-bold">
+                <button type="button" data-key="7" class="kp-btn py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 active:scale-95 transition">7</button>
+                <button type="button" data-key="8" class="kp-btn py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 active:scale-95 transition">8</button>
+                <button type="button" data-key="9" class="kp-btn py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 active:scale-95 transition">9</button>
+                <button type="button" data-key="4" class="kp-btn py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 active:scale-95 transition">4</button>
+                <button type="button" data-key="5" class="kp-btn py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 active:scale-95 transition">5</button>
+                <button type="button" data-key="6" class="kp-btn py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 active:scale-95 transition">6</button>
+                <button type="button" data-key="1" class="kp-btn py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 active:scale-95 transition">1</button>
+                <button type="button" data-key="2" class="kp-btn py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 active:scale-95 transition">2</button>
+                <button type="button" data-key="3" class="kp-btn py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 active:scale-95 transition">3</button>
+                <button type="button" data-key="0" class="kp-btn py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 active:scale-95 transition">0</button>
+                <button type="button" data-key="." class="kp-btn py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 active:scale-95 transition">.</button>
+                <button type="button" data-key="BACK" class="kp-btn py-2.5 rounded-xl bg-rose-700 hover:bg-rose-600 active:scale-95 transition">⌫</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Drag-and-Drop Solute & Solvent Apparatus Bench -->
+          <div id="sim-bench-area" class="relative p-4 sm:p-6 rounded-2xl bg-gradient-to-b from-slate-100 to-slate-200/90 border-2 border-slate-300/80 min-h-[300px] flex flex-col md:flex-row items-center justify-around gap-6 overflow-hidden">
+            <!-- Lab Bench Surface -->
+            <div class="absolute bottom-0 inset-x-0 h-6 bg-slate-300 border-t border-slate-400/50"></div>
+
+            <!-- DRAGGABLE SOLUTE WEIGHING BOAT ON ANALYTICAL SCALE -->
+            <div class="relative z-10 flex flex-col items-center">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">1. Solute Weigh-Boat (Drag to Beaker)</div>
+              <div id="solute-draggable" tabindex="0" role="button" aria-label="Draggable Solute Weighing Boat. Encode mass and volume first, then drag into the solvent beaker or press Enter." class="relative w-48 p-3.5 rounded-2xl bg-white border-2 border-dashed border-amber-500 shadow-lg text-center">
+                <!-- Solute Crystalline Mound SVG (Scales dynamically with student-encoded mass!) -->
+                <svg class="w-28 h-14 mx-auto" viewBox="0 0 120 60">
+                  <path d="M10 45 L110 45 L98 56 L22 56 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+                  <path id="solute-powder-mound" d="M24 45 Q60 44 96 45 Z" fill="#f59e0b" style="transition: d 0.25s ease;" />
+                  <circle cx="48" cy="36" r="2" fill="#fff" opacity="0.75"/>
+                  <circle cx="63" cy="31" r="2.2" fill="#fff" opacity="0.85"/>
+                  <circle cx="74" cy="38" r="1.8" fill="#fff" opacity="0.75"/>
+                </svg>
+                <div id="solute-formula-label" class="font-mono font-extrabold text-base text-slate-900 mt-1">NaCl</div>
+                <div id="solute-name-label" class="text-xs font-semibold text-slate-600 truncate">Sodium Chloride</div>
+                <div id="solute-mass-badge" class="mt-1.5 inline-block px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 font-mono text-xs font-bold">
+                  Encoded: 0.00 g
+                </div>
+              </div>
+              <!-- Digital Scale Base -->
+              <div class="w-44 h-6 -mt-1 rounded-b-xl bg-slate-800 border-t-2 border-slate-500 flex items-center justify-center shadow">
+                <span id="scale-led-display" class="font-mono text-[11px] font-bold text-emerald-400">0.00 g</span>
+              </div>
+              <!-- Accessible Keyboard / Touch Button Alternative -->
+              <button id="pour-solute-btn" type="button" disabled class="mt-2.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-bold shadow transition flex items-center gap-1.5">
+                <span>🧪</span> Pour Solute into Solvent
+              </button>
+            </div>
+
+            <!-- Interactive Center Controls (Stir Rod & Concentration Meter) -->
+            <div class="relative z-10 flex flex-col items-center gap-2 text-center">
+              <div class="px-3.5 py-2 rounded-xl bg-white/90 border border-slate-300 shadow-sm">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Encoded Ratio</div>
+                <div id="live-ratio-readout" class="font-mono text-xs font-extrabold text-slate-800 mt-0.5">0.00 g / 0.0 mL</div>
+              </div>
+              <button id="stir-solution-btn" type="button" disabled class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-bold shadow transition flex items-center gap-1.5">
+                <span>🥄</span> Stir Solution
+              </button>
+            </div>
+
+            <!-- TARGET SOLVENT BEAKER -->
+            <div id="beaker-dropzone" class="relative z-10 flex flex-col items-center">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">2. Solvent / Solution Beaker</div>
+              <div id="beaker-vessel-container" class="relative w-48 h-48 flex items-center justify-center">
+                <!-- Animated Dissolving Particles & Rising Bubbles Container -->
+                <div id="dissolve-particles-layer" class="absolute inset-x-10 top-6 bottom-8 pointer-events-none overflow-hidden z-20"></div>
+
+                <!-- Graduated Glass Beaker SVG (Liquid height scales dynamically with student-encoded mL!) -->
+                <svg class="w-44 h-44 overflow-visible" viewBox="0 0 180 180">
+                  <defs>
+                    <clipPath id="beaker-interior">
+                      <path d="M38 25 L142 25 L142 152 Q142 162 132 162 L48 162 Q38 162 38 152 Z" />
+                    </clipPath>
+                  </defs>
+                  <!-- Glass Stirring Rod (Hidden until mixed) -->
+                  <line id="glass-stir-rod" x1="90" y1="10" x2="90" y2="148" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round" opacity="0" />
+                  <!-- Liquid Fill -->
+                  <g clip-path="url(#beaker-interior)">
+                    <rect id="beaker-liquid-rect" x="34" y="154" width="112" height="130" fill="#38bdf8" fill-opacity="0.55" style="transition: fill 0.8s ease, y 0.35s ease;" />
+                    <path id="beaker-liquid-wave" class="liquid-wave" d="M30 154 Q60 148 90 154 T150 154 L150 166 L30 166 Z" fill="#0ea5e9" fill-opacity="0.65" style="transition: fill 0.8s ease, d 0.35s ease;" />
+                  </g>
+                  <!-- Beaker Glass Outline & Spout -->
+                  <path d="M30 20 L38 26 L38 152 Q38 162 48 162 L132 162 Q142 162 142 152 L142 26 L148 20" fill="none" stroke="#334155" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <!-- Graduation Ticks -->
+                  <line x1="122" y1="45" x2="138" y2="45" stroke="#475569" stroke-width="2" />
+                  <line x1="128" y1="72" x2="138" y2="72" stroke="#475569" stroke-width="2" />
+                  <line x1="122" y1="100" x2="138" y2="100" stroke="#475569" stroke-width="2" />
+                  <line x1="128" y1="128" x2="138" y2="128" stroke="#475569" stroke-width="2" />
+                  <!-- Glass Highlight -->
+                  <line x1="46" y1="34" x2="46" y2="148" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.65" />
+                </svg>
+              </div>
+              <div class="text-center mt-1">
+                <div id="solvent-name-label" class="text-xs font-extrabold text-slate-800">Distilled Water</div>
+                <div id="solvent-vol-label" class="font-mono text-xs font-bold text-sky-700">Encoded: 0.0 mL (0.000 L)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. FINAL CONCENTRATION ANSWER ENCODING BOX -->
+          <div class="pt-4 border-t border-slate-200/80">
+            <form id="answer-form" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+              <div class="md:col-span-7">
+                <label for="student-answer-input" class="block text-xs font-extrabold uppercase tracking-wider text-slate-800 mb-1.5">
+                  Encode Calculated Concentration (<span id="answer-unit-label">% w/v</span>) — Round to 2 Decimal Places
+                </label>
+                <div class="flex items-stretch gap-2">
+                  <input id="student-answer-input" type="number" step="0.01" inputmode="decimal" disabled placeholder="Encode mass & volume and mix solute first..." required class="encode-field w-full px-4 py-3 rounded-xl border-2 border-slate-300 bg-white font-mono text-lg font-bold text-slate-900 focus:border-sky-500 disabled:bg-slate-100 disabled:cursor-not-allowed" />
+                  <span id="input-unit-addon" class="inline-flex items-center px-4 rounded-xl bg-slate-200 font-mono text-sm font-extrabold text-slate-700">
+                    % w/v
+                  </span>
+                </div>
+                <p id="mix-required-hint" class="text-xs text-amber-700 font-semibold mt-1.5 flex items-center gap-1">
+                  <span>⚠️</span> First encode the exact Mass (g), Volume (mL), and Volume (L) from the question, then drag the solute into the beaker.
+                </p>
+              </div>
+
+              <div class="md:col-span-5">
+                <button id="submit-answer-btn" type="submit" disabled class="w-full py-3.5 rounded-xl btn-accent font-display font-extrabold text-sm sm:text-base shadow">
+                  Submit Final Answer
+                </button>
+              </div>
+            </form>
+
+            <!-- Step-by-Step Solution Feedback Box -->
+            <div id="feedback-box" class="hidden mt-4 p-4 rounded-2xl border text-xs sm:text-sm space-y-2">
+              <div class="flex items-center justify-between">
+                <span id="feedback-status" class="font-extrabold text-base">✅ Correct!</span>
+                <span id="feedback-points" class="font-mono font-bold px-2 py-0.5 rounded bg-white/80">+1 pt</span>
+              </div>
+              <div id="feedback-explanation" class="font-mono text-xs leading-relaxed bg-white/75 p-3 rounded-xl border border-black/10 whitespace-pre-line"></div>
+              <button id="next-run-btn" type="button" class="w-full mt-2 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition">
+                Next Laboratory Run →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         STAGE 3: COMPLETION SUMMARY, BADGES, DATABASE & PNG DOWNLOAD
+         ===================================================================== -->
+    <section id="summary-stage" class="hidden space-y-6 max-w-5xl mx-auto">
+      <div class="lab-card p-6 sm:p-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-1.5" style="background: var(--accent-soft); color: var(--accent);">
+              Official Laboratory Assessment Report
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold">Activity Completion Summary</h2>
+            <p class="text-sm mt-1" style="color: var(--text-muted);">
+              Your certificate with earned badges and score summary is ready below. Download the PNG file to upload to your class portal.
+            </p>
+          </div>
+
+          <!-- Primary Required Download Button -->
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button id="download-summary-btn" type="button" class="px-6 py-4 rounded-2xl btn-accent font-display font-extrabold text-sm sm:text-base shadow-xl flex items-center justify-center gap-2">
+              <span>⬇️</span>
+              <span>Click Here to Download the Summary</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Status Metrics Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold uppercase text-slate-500">Final Total Score</div>
+            <div id="summary-score-display" class="font-mono text-2xl font-extrabold text-slate-900 mt-1">9 / 9</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold uppercase text-slate-500">Assessment Status</div>
+            <div id="summary-pass-display" class="font-display text-2xl font-extrabold text-emerald-600 mt-1">PASSED</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold uppercase text-slate-500">Award Distinction</div>
+            <div id="summary-award-display" class="font-display text-lg font-extrabold text-amber-600 mt-1">MASTER CHEMIST</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold uppercase text-slate-500">Times Activity Completed</div>
+            <div id="summary-db-display" class="font-mono text-2xl font-extrabold text-sky-700 mt-1">1 time</div>
+          </div>
+        </div>
+
+        <!-- Rendered High-Resolution PNG Summary Certificate Preview -->
+        <div class="mt-6">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Generated PNG Summary Preview (Ready for Upload)</span>
+            <span class="text-xs text-slate-500">1200 × 820 px High-DPI PNG</span>
+          </div>
+          <div class="w-full overflow-hidden rounded-2xl border-2 border-slate-300 shadow-xl bg-white">
+            <canvas id="summary-export-canvas" width="1200" height="820" class="w-full h-auto block"></canvas>
+          </div>
+        </div>
+
+        <!-- Footer Actions -->
+        <div class="mt-6 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <button id="restart-lab-btn" type="button" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-xs sm:text-sm font-bold transition">
+            🔄 Start New Lab Attempt
+          </button>
+          <button id="download-summary-btn-bottom" type="button" class="px-6 py-3 rounded-xl btn-accent font-display font-bold text-sm shadow">
+            Click Here to Download the Summary
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* =========================================================================
+       1. CHEMICAL COMPOUNDS & SOLVENTS DATABASE
+       ========================================================================= */
+    const SOLUTES_DB = [
+      { formula: 'NaCl', name: 'Sodium Chloride', molarMass: 58.44, n: 1, color: '#f8fafc' },
+      { formula: 'NaOH', name: 'Sodium Hydroxide', molarMass: 40.00, n: 1, color: '#fef9c3' },
+      { formula: 'HCl', name: 'Hydrochloric Acid', molarMass: 36.46, n: 1, color: '#e0f2fe' },
+      { formula: 'H₂SO₄', name: 'Sulfuric Acid', molarMass: 98.08, n: 2, color: '#fef3c7' },
+      { formula: 'Ca(OH)₂', name: 'Calcium Hydroxide', molarMass: 74.09, n: 2, color: '#f1f5f9' },
+      { formula: 'H₃PO₄', name: 'Phosphoric Acid', molarMass: 98.00, n: 3, color: '#ede9fe' },
+      { formula: 'Na₂CO₃', name: 'Sodium Carbonate', molarMass: 105.99, n: 2, color: '#ffffff' },
+      { formula: 'KCl', name: 'Potassium Chloride', molarMass: 74.55, n: 1, color: '#f8fafc' },
+      { formula: 'C₆H₁₂O₆', name: 'Glucose', molarMass: 180.16, n: 1, color: '#fffbeb' },
+      { formula: 'MgCl₂', name: 'Magnesium Chloride', molarMass: 95.21, n: 2, color: '#f0fdf4' },
+      { formula: 'Al(OH)₃', name: 'Aluminum Hydroxide', molarMass: 78.00, n: 3, color: '#f8fafc' },
+      { formula: 'KNO₃', name: 'Potassium Nitrate', molarMass: 101.10, n: 1, color: '#fef2f2' },
+    ];
+
+    const SOLVENTS_DB = [
+      { name: 'Distilled Water', baseColor: '#38bdf8', mixedColor: '#0284c7' },
+      { name: 'Deionized Water', baseColor: '#22d3ee', mixedColor: '#0891b2' },
+      { name: 'Aqueous Buffer Solution', baseColor: '#60a5fa', mixedColor: '#2563eb' },
+      { name: 'Purified Laboratory Water', baseColor: '#34d399', mixedColor: '#059669' },
+      { name: 'Standardized Solvent Base', baseColor: '#818cf8', mixedColor: '#4f46e5' },
+    ];
+
+    /* =========================================================================
+       2. APPLICATION STATE & LOCAL STORAGE DATABASE
+       ========================================================================= */
+    const DB_STORAGE_KEY = 'chem_concentration_lab_db_v1';
+
+    const state = {
+      theme: 'aurora',
+      soundEnabled: true,
+      student: {
+        name: '',
+        grade: 'Grade 12',
+        section: 'Kings',
+        selfieDataUrl: '',
+      },
+      // Progress tracking: 3 parts, 3 runs each = 9 total questions
+      currentPart: 1,        // 1, 2, or 3
+      currentRunInPart: 1,   // 1, 2, or 3
+      partScores: [0, 0, 0], // Scores for Part 1, Part 2, Part 3
+      partCompleted: [false, false, false],
+      canSaveNow: false,     // Strictly true ONLY right after finishing a Part
+      isPartCheckpoint: false,
+      isCompleted: false,
+      currentProblem: null,
+      soluteMixed: false,
+      questionAnswered: false,
+      history: [],
+    };
+
+    function getCompletionDatabase() {
+      try {
+        const raw = localStorage.getItem(DB_STORAGE_KEY);
+        if (!raw) return { totalCompletions: 0, records: [] };
+        const parsed = JSON.parse(raw);
+        return {
+          totalCompletions: Number(parsed.totalCompletions) || 0,
+          records: Array.isArray(parsed.records) ? parsed.records : [],
+        };
+      } catch (e) {
+        return { totalCompletions: 0, records: [] };
+      }
+    }
+
+    function recordCompletionInDatabase(entry) {
+      const db = getCompletionDatabase();
+      db.totalCompletions += 1;
+      db.records.unshift(entry);
+      if (db.records.length > 50) db.records.length = 50;
+      try {
+        localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(db));
+      } catch (e) {
+        console.warn('LocalStorage write skipped:', e);
+      }
+      return db.totalCompletions;
+    }
+
+    /* =========================================================================
+       3. WEB AUDIO API SYNTHESIZER (SPEAKER OUTPUT) & SPEECH
+       ========================================================================= */
+    let audioCtx = null;
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playPourAndSplashSound() {
+      if (!state.soundEnabled) return;
+      ensureAudioContext();
+      if (!audioCtx) return;
+
+      const now = audioCtx.currentTime;
+      // Granular powder pour noise burst + liquid splash
+      const bufferSize = audioCtx.sampleRate * 0.45;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.16));
+      }
+
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(650, now);
+      filter.frequency.exponentialRampToValueAtTime(1400, now + 0.35);
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.28, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.44);
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      noise.start(now);
+
+      // Liquid droplet bloop
+      const osc = audioCtx.createOscillator();
+      const oscGain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(320, now + 0.12);
+      osc.frequency.exponentialRampToValueAtTime(680, now + 0.32);
+      oscGain.gain.setValueAtTime(0.18, now + 0.12);
+      oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+      osc.connect(oscGain);
+      oscGain.connect(audioCtx.destination);
+      osc.start(now + 0.12);
+      osc.stop(now + 0.35);
+    }
+
+    function playFeedbackTone(isCorrect) {
+      if (!state.soundEnabled) return;
+      ensureAudioContext();
+      if (!audioCtx) return;
+
+      const now = audioCtx.currentTime;
+      if (isCorrect) {
+        // Ascending harmonic chime
+        [523.25, 659.25, 783.99].forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+          gain.gain.setValueAtTime(0.18, now + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + idx * 0.08 + 0.36);
+        });
+      } else {
+        // Gentle low double-pulse
+        [220, 185].forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+          gain.gain.setValueAtTime(0.16, now + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.25);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.14);
+          osc.stop(now + idx * 0.14 + 0.26);
+        });
+      }
+    }
+
+    function playFanfareSound() {
+      if (!state.soundEnabled) return;
+      ensureAudioContext();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + i * 0.11);
+        gain.gain.setValueAtTime(0.22, now + i * 0.11);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.55);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + i * 0.11);
+        osc.stop(now + i * 0.11 + 0.56);
+      });
+    }
+
+    function speakCurrentPrompt() {
+      if (!('speechSynthesis' in window)) {
+        showToast('Speech synthesis is not supported in this browser.', '🔇');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      let textToSpeak = '';
+      if (!document.getElementById('setup-stage').classList.contains('hidden')) {
+        textToSpeak = 'Welcome to the Concentration of Solutions Virtual Lab. Enter your name, select your grade and section, capture a selfie, and click Enter Virtual Chemistry Lab.';
+      } else if (!document.getElementById('lab-stage').classList.contains('hidden') && state.currentProblem) {
+        const p = state.currentProblem;
+        textToSpeak = `Part ${state.currentPart}, Run ${state.currentRunInPart}. ${p.prompt} ${state.soluteMixed ? 'Enter your answer rounded to two decimal places.' : 'First, drag and drop the solute into the solvent beaker.'}`;
+      } else {
+        textToSpeak = 'Assessment complete. Click the download button to save your summary PNG certificate.';
+      }
+      const utterance = new SpeechSynthesisUtterance(textToSpeak);
+      utterance.rate = 1.0;
+      window.speechSynthesis.speak(utterance);
+      showToast('Reading prompt aloud via speaker...', '🗣️');
+    }
+
+    /* =========================================================================
+       4. TOAST NOTIFICATION HELPER (NO alert())
+       ========================================================================= */
+    let toastTimer = null;
+    function showToast(message, icon = 'ℹ️') {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = message;
+      document.getElementById('toast-icon').textContent = icon;
+      banner.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('translate-y-24', 'opacity-0');
+      }, 3600);
+    }
+
+    /* =========================================================================
+       5. 7 CONFIGURABLE ENVIRONMENTAL THEMES (CANVAS + SVG OVERLAY)
+       ========================================================================= */
+    const themeCanvas = document.getElementById('theme-canvas');
+    const tCtx = themeCanvas.getContext('2d');
+    const themeSvgOverlay = document.getElementById('theme-svg-overlay');
+    let particles = [];
+    let lightningFlash = 0;
+
+    function resizeThemeCanvas() {
+      themeCanvas.width = window.innerWidth;
+      themeCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeThemeCanvas);
+    resizeThemeCanvas();
+
+    function applyTheme(themeKey) {
+      state.theme = themeKey;
+      document.body.setAttribute('data-theme', themeKey);
+      document.getElementById('theme-selector').value = themeKey;
+      initThemeScene(themeKey);
+    }
+
+    function initThemeScene(themeKey) {
+      particles = [];
+      themeSvgOverlay.innerHTML = '';
+      const w = themeCanvas.width;
+      const h = themeCanvas.height;
+
+      if (themeKey === 'santa') {
+        // Gentle falling snow + Santa & Rudolf SVG silhouette
+        for (let i = 0; i < 85; i++) {
+          particles.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 3 + 1.2, vy: Math.random() * 1.3 + 0.5, vx: (Math.random() - 0.5) * 0.6 });
+        }
+        themeSvgOverlay.innerHTML = `
+          <svg class="santa-sleigh-anim absolute top-16 left-0 w-72 h-24 opacity-85" viewBox="0 0 320 100">
+            <!-- Reindeer Rudolf -->
+            <g transform="translate(215, 35)" fill="#78350f">
+              <ellipse cx="35" cy="25" rx="18" ry="9" />
+              <circle cx="52" cy="14" r="7" />
+              <path d="M50 8 L46 0 M54 8 L58 0" stroke="#fcd34d" stroke-width="2"/>
+              <line x1="22" y1="32" x2="18" y2="46" stroke="#78350f" stroke-width="3"/>
+              <line x1="46" y1="32" x2="50" y2="46" stroke="#78350f" stroke-width="3"/>
+              <!-- Glowing Red Nose -->
+              <circle cx="60" cy="14" r="3.5" fill="#ef4444" />
+            </g>
+            <!-- Reins -->
+            <path d="M130 52 Q180 62 230 48" fill="none" stroke="#fde047" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <!-- Santa Sleigh -->
+            <g transform="translate(30, 30)">
+              <path d="M10 42 L95 42 Q110 42 112 26 L92 26 Q88 35 72 35 L25 35 Q12 35 10 22 Z" fill="#dc2626" />
+              <path d="M5 48 L105 48 Q116 48 118 39" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+              <!-- Santa -->
+              <circle cx="48" cy="20" r="8" fill="#fed7aa"/>
+              <path d="M40 16 Q48 4 56 16 Z" fill="#dc2626"/>
+              <circle cx="57" cy="14" r="2.5" fill="#ffffff"/>
+              <path d="M42 23 Q48 31 54 23 Z" fill="#ffffff"/>
+            </g>
+          </svg>
+        `;
+      } else if (themeKey === 'snowman') {
+        for (let i = 0; i < 95; i++) {
+          particles.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 4 + 1.5, vy: Math.random() * 1.5 + 0.6, vx: Math.sin(i) * 0.5 });
+        }
+        themeSvgOverlay.innerHTML = `
+          <svg class="hidden sm:block absolute bottom-4 right-8 w-44 h-52 opacity-90" viewBox="0 0 180 210">
+            <circle cx="90" cy="155" r="42" fill="#ffffff" stroke="#bae6fd" stroke-width="3"/>
+            <circle cx="90" cy="95" r="30" fill="#ffffff" stroke="#bae6fd" stroke-width="3"/>
+            <circle cx="90" cy="48" r="21" fill="#ffffff" stroke="#bae6fd" stroke-width="3"/>
+            <!-- Scarf -->
+            <path d="M70 66 Q90 74 110 66" fill="none" stroke="#ef4444" stroke-width="8" stroke-linecap="round"/>
+            <path d="M100 68 L106 96" stroke="#ef4444" stroke-width="7" stroke-linecap="round"/>
+            <!-- Carrot Nose & Eyes -->
+            <circle cx="83" cy="44" r="2.5" fill="#0f172a"/>
+            <circle cx="97" cy="44" r="2.5" fill="#0f172a"/>
+            <polygon points="90,48 112,52 90,54" fill="#f97316"/>
+            <!-- Top Hat -->
+            <rect x="66" y="25" width="48" height="5" rx="2" fill="#1e293b"/>
+            <rect x="74" y="5" width="32" height="21" rx="2" fill="#1e293b"/>
+            <rect x="74" y="20" width="32" height="4" fill="#ef4444"/>
+          </svg>
+        `;
+      } else if (themeKey === 'aurora') {
+        for (let i = 0; i < 65; i++) {
+          particles.push({ x: Math.random() * w, y: Math.random() * (h * 0.65), r: Math.random() * 1.8 + 0.5, alpha: Math.random(), delta: (Math.random() - 0.5) * 0.03 });
+        }
+        themeSvgOverlay.innerHTML = `
+          <svg class="aurora-wave absolute top-0 inset-x-0 w-full h-80 opacity-75" preserveAspectRatio="none" viewBox="0 0 1200 320">
+            <defs>
+              <linearGradient id="auroraGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#10b981" stop-opacity="0.1"/>
+                <stop offset="35%" stop-color="#34d399" stop-opacity="0.65"/>
+                <stop offset="65%" stop-color="#2dd4bf" stop-opacity="0.6"/>
+                <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.15"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,120 Q300,30 600,130 T1200,90 L1200,0 L0,0 Z" fill="url(#auroraGrad1)" />
+            <path d="M0,180 Q400,80 800,170 T1200,130 L1200,0 L0,0 Z" fill="url(#auroraGrad1)" opacity="0.55" />
+          </svg>
+          <!-- Cozy Snow-Topped Christmas Chimney Silhouette -->
+          <svg class="hidden md:block absolute bottom-0 left-10 w-56 h-48 opacity-90" viewBox="0 0 220 190">
+            <polygon points="10,190 110,95 210,190" fill="#1e293b"/>
+            <rect x="135" y="55" width="38" height="75" fill="#7f1d1d" stroke="#450a0a" stroke-width="2"/>
+            <rect x="130" y="48" width="48" height="12" rx="4" fill="#f8fafc"/>
+            <circle cx="156" cy="32" r="7" fill="#cbd5e1" opacity="0.45"/>
+            <circle cx="166" cy="18" r="10" fill="#cbd5e1" opacity="0.3"/>
+          </svg>
+        `;
+      } else if (themeKey === 'rainy') {
+        for (let i = 0; i < 130; i++) {
+          particles.push({ x: Math.random() * w, y: Math.random() * h, len: Math.random() * 16 + 10, vy: Math.random() * 8 + 7, vx: -1.2 });
+        }
+      } else if (themeKey === 'typhoon') {
+        for (let i = 0; i < 190; i++) {
+          particles.push({ x: Math.random() * w, y: Math.random() * h, len: Math.random() * 24 + 14, vy: Math.random() * 13 + 11, vx: -6.5 });
+        }
+      } else if (themeKey === 'dry') {
+        for (let i = 0; i < 40; i++) {
+          particles.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.5 + 0.8, vx: Math.random() * 0.8 + 0.2, vy: (Math.random() - 0.5) * 0.2 });
+        }
+      } else if (themeKey === 'morning') {
+        themeSvgOverlay.innerHTML = `
+          <svg class="sun-rays-spin absolute -top-24 -right-24 w-96 h-96 opacity-50" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="42" fill="#fde047" />
+            <g stroke="#fef08a" stroke-width="4" stroke-linecap="round">
+              <line x1="100" y1="10" x2="100" y2="38"/>
+              <line x1="100" y1="162" x2="100" y2="190"/>
+              <line x1="10" y1="100" x2="38" y2="100"/>
+              <line x1="162" y1="100" x2="190" y2="100"/>
+              <line x1="36" y1="36" x2="56" y2="56"/>
+              <line x1="144" y1="144" x2="164" y2="164"/>
+              <line x1="164" y1="36" x2="144" y2="56"/>
+              <line x1="56" y1="144" x2="36" y2="164"/>
+            </g>
+          </svg>
+        `;
+      }
+    }
+
+    function animateThemeLoop() {
+      const w = themeCanvas.width;
+      const h = themeCanvas.height;
+      tCtx.clearRect(0, 0, w, h);
+
+      // Background sky gradients per theme
+      const grad = tCtx.createLinearGradient(0, 0, 0, h);
+      if (state.theme === 'santa') {
+        grad.addColorStop(0, '#090d16');
+        grad.addColorStop(1, '#1e293b');
+      } else if (state.theme === 'snowman') {
+        grad.addColorStop(0, '#7dd3fc');
+        grad.addColorStop(1, '#e0f2fe');
+      } else if (state.theme === 'aurora') {
+        grad.addColorStop(0, '#020617');
+        grad.addColorStop(0.6, '#064e3b');
+        grad.addColorStop(1, '#0f172a');
+      } else if (state.theme === 'rainy') {
+        grad.addColorStop(0, '#1e293b');
+        grad.addColorStop(1, '#334155');
+      } else if (state.theme === 'typhoon') {
+        grad.addColorStop(0, '#090d16');
+        grad.addColorStop(1, '#1e1b4b');
+      } else if (state.theme === 'dry') {
+        grad.addColorStop(0, '#ea580c');
+        grad.addColorStop(0.55, '#f59e0b');
+        grad.addColorStop(1, '#fde68a');
+      } else if (state.theme === 'morning') {
+        grad.addColorStop(0, '#0284c7');
+        grad.addColorStop(0.55, '#7dd3fc');
+        grad.addColorStop(1, '#fef08a');
+      }
+      tCtx.fillStyle = grad;
+      tCtx.fillRect(0, 0, w, h);
+
+      // Typhoon subtle lightning flash
+      if (state.theme === 'typhoon') {
+        if (Math.random() < 0.004) lightningFlash = 0.25;
+        if (lightningFlash > 0) {
+          tCtx.fillStyle = `rgba(224, 231, 255, ${lightningFlash})`;
+          tCtx.fillRect(0, 0, w, h);
+          lightningFlash -= 0.025;
+        }
+      }
+
+      // Render Particles
+      if (state.theme === 'santa' || state.theme === 'snowman') {
+        tCtx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+        particles.forEach((p) => {
+          tCtx.beginPath();
+          tCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          tCtx.fill();
+          p.y += p.vy;
+          p.x += p.vx;
+          if (p.y > h) { p.y = -5; p.x = Math.random() * w; }
+        });
+      } else if (state.theme === 'aurora') {
+        particles.forEach((p) => {
+          p.alpha += p.delta;
+          if (p.alpha <= 0.1 || p.alpha >= 1) p.delta *= -1;
+          tCtx.fillStyle = `rgba(255, 255, 255, ${Math.max(0.1, Math.min(1, p.alpha))})`;
+          tCtx.beginPath();
+          tCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          tCtx.fill();
+        });
+      } else if (state.theme === 'rainy' || state.theme === 'typhoon') {
+        tCtx.strokeStyle = state.theme === 'typhoon' ? 'rgba(199, 210, 254, 0.45)' : 'rgba(186, 230, 253, 0.42)';
+        tCtx.lineWidth = state.theme === 'typhoon' ? 1.8 : 1.3;
+        particles.forEach((p) => {
+          tCtx.beginPath();
+          tCtx.moveTo(p.x, p.y);
+          tCtx.lineTo(p.x + p.vx, p.y + p.len);
+          tCtx.stroke();
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y > h) { p.y = -20; p.x = Math.random() * (w + 120); }
+        });
+      } else if (state.theme === 'dry') {
+        tCtx.fillStyle = 'rgba(254, 243, 199, 0.35)';
+        particles.forEach((p) => {
+          tCtx.beginPath();
+          tCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          tCtx.fill();
+          p.x += p.vx;
+          if (p.x > w) p.x = -5;
+        });
+      }
+
+      requestAnimationFrame(animateThemeLoop);
+    }
+
+    /* =========================================================================
+       6. SELFIE WEBCAM CAPTURE, UPLOAD & MONOGRAM AVATAR
+       ========================================================================= */
+    let webcamStream = null;
+    const videoEl = document.getElementById('webcam-video');
+    const previewImgEl = document.getElementById('selfie-preview-img');
+    const placeholderEl = document.getElementById('camera-placeholder');
+    const statusPillEl = document.getElementById('selfie-status-pill');
+
+    function setSelfieDataUrl(dataUrl, label = 'Captured') {
+      state.student.selfieDataUrl = dataUrl;
+      previewImgEl.src = dataUrl;
+      previewImgEl.classList.remove('hidden');
+      videoEl.classList.add('hidden');
+      placeholderEl.classList.add('hidden');
+      statusPillEl.textContent = label;
+      statusPillEl.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+      stopWebcamStream();
+    }
+
+    function stopWebcamStream() {
+      if (webcamStream) {
+        webcamStream.getTracks().forEach((t) => t.stop());
+        webcamStream = null;
+      }
+      document.getElementById('take-selfie-btn').disabled = true;
+    }
+
+    function generateMonogramAvatar(nameStr) {
+      const clean = (nameStr || 'ST').trim();
+      const parts = clean.split(/\s+/);
+      const initials = (parts[0]?.[0] || 'S') + (parts[1]?.[0] || parts[0]?.[1] || 'T');
+      const c = document.createElement('canvas');
+      c.width = 400;
+      c.height = 300;
+      const ctx = c.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, 400, 300);
+      g.addColorStop(0, '#0284c7');
+      g.addColorStop(1, '#1e1b4b');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 400, 300);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      ctx.beginPath();
+      ctx.arc(200, 150, 95, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 84px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(initials.toUpperCase(), 200, 154);
+      return c.toDataURL('image/png');
+    }
+
+    document.getElementById('start-camera-btn').addEventListener('click', async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast('Camera API unavailable. Please upload a photo or use Monogram Avatar.', '📷');
+        return;
+      }
+      try {
+        stopWebcamStream();
+        webcamStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 640, height: 480 }, audio: false });
+        videoEl.srcObject = webcamStream;
+        videoEl.classList.remove('hidden');
+        previewImgEl.classList.add('hidden');
+        placeholderEl.classList.add('hidden');
+        document.getElementById('take-selfie-btn').disabled = false;
+        statusPillEl.textContent = 'Camera Live';
+        statusPillEl.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800';
+      } catch (err) {
+        showToast('Camera permission denied or no webcam found. Use Upload Photo or Monogram Avatar.', '⚠️');
+      }
+    });
+
+    document.getElementById('take-selfie-btn').addEventListener('click', () => {
+      if (!webcamStream) return;
+      const canvas = document.getElementById('selfie-capture-canvas');
+      canvas.width = 480;
+      canvas.height = 360;
+      const ctx = canvas.getContext('2d');
+      // Mirror horizontally to match preview
+      ctx.translate(canvas.width, 0);
+      ctx.scale(-1, 1);
+      ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL('image/png');
+      setSelfieDataUrl(dataUrl, 'Selfie Ready');
+      playFeedbackTone(true);
+      showToast('Selfie captured for your summary certificate!', '📸');
+    });
+
+    document.getElementById('upload-selfie-input').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        setSelfieDataUrl(ev.target.result, 'Photo Uploaded');
+        showToast('Photo uploaded successfully!', '🖼️');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('generate-avatar-btn').addEventListener('click', () => {
+      const nameVal = document.getElementById('student-name').value;
+      const dataUrl = generateMonogramAvatar(nameVal);
+      setSelfieDataUrl(dataUrl, 'Avatar Ready');
+      showToast('Generated monogram student avatar!', '✨');
+    });
+
+    /* =========================================================================
+       7. RANDOMIZED PROBLEM GENERATOR (%w/v, MOLARITY, NORMALITY)
+       ========================================================================= */
+    function round2(num) {
+      return Math.round((num + Number.EPSILON) * 100) / 100;
+    }
+
+    function generateRandomProblem(partNumber, runNumber) {
+      // Pick random solute & solvent
+      const solute = SOLUTES_DB[Math.floor(Math.random() * SOLUTES_DB.length)];
+      const solvent = SOLVENTS_DB[Math.floor(Math.random() * SOLVENTS_DB.length)];
+
+      // Realistic laboratory volumes in mL (e.g., 100 mL, 150 mL, 200 mL, 250 mL, 400 mL, 500 mL, 750 mL, 1000 mL)
+      const volumeOptionsMl = [100, 150, 200, 250, 300, 400, 500, 750, 1000];
+      const volumeMl = volumeOptionsMl[Math.floor(Math.random() * volumeOptionsMl.length)];
+      const volumeL = round2(volumeMl / 1000);
+
+      // Realistic solute mass in grams (5.00 g to 85.00 g)
+      const massGrams = round2(Math.random() * 75 + 8);
+
+      // Alternate presenting volume in mL vs L so student actively converts and encodes both!
+      const giveVolumeInLiters = runNumber === 2;
+      const volumePhrase = giveVolumeInLiters
+        ? `${volumeL.toFixed(3)} L`
+        : `${volumeMl.toFixed(1)} mL`;
+
+      let unit = '% w/v';
+      let formulaDisplay = '';
+      let prompt = '';
+      let exactAnswer = 0;
+      let steps = '';
+
+      if (partNumber === 1) {
+        // Part 1: Percent Weight by Volume (% w/v)
+        unit = '% w/v';
+        formulaDisplay = '% w/v = (Mass of Solute [g] / Volume of Solution [mL]) × 100';
+        exactAnswer = (massGrams / volumeMl) * 100;
+        prompt = `A laboratory task requires dissolving ${massGrams.toFixed(2)} g of ${solute.name} (${solute.formula}, Molar Mass = ${solute.molarMass.toFixed(2)} g/mol) into ${solvent.name} to prepare ${volumePhrase} of solution. Encode the mass (g) and volumes (mL and L) in the simulator below, mix the solution, and calculate its concentration in percent weight by volume (% w/v).`;
+        steps = `Encoded Values: Mass = ${massGrams.toFixed(2)} g | Volume = ${volumeMl.toFixed(1)} mL (${volumeL.toFixed(3)} L)\nFormula: % w/v = (mass [g] ÷ volume [mL]) × 100\nSubstitution: (${massGrams.toFixed(2)} g ÷ ${volumeMl.toFixed(1)} mL) × 100\nAnswer: ${round2(exactAnswer).toFixed(2)} % w/v`;
+      } else if (partNumber === 2) {
+        // Part 2: Molarity (M)
+        unit = 'M';
+        formulaDisplay = 'M = Moles of Solute / Volume [L] = (Mass [g] / Molar Mass) / Volume [L]';
+        const moles = massGrams / solute.molarMass;
+        exactAnswer = moles / volumeL;
+        prompt = `Prepare an aqueous/solvent mixture by dissolving ${massGrams.toFixed(2)} g of ${solute.name} (${solute.formula}, Molar Mass = ${solute.molarMass.toFixed(2)} g/mol) in ${solvent.name} to a final solution volume of ${volumePhrase}. Encode the mass (g) and volumes (mL and L) in the simulator below, mix the solute, and calculate the Molarity (M).`;
+        steps = `Encoded Values: Mass = ${massGrams.toFixed(2)} g | Volume = ${volumeMl.toFixed(1)} mL (${volumeL.toFixed(3)} L)\nStep 1 (Moles): ${massGrams.toFixed(2)} g ÷ ${solute.molarMass.toFixed(2)} g/mol = ${moles.toFixed(4)} mol\nStep 2 (Molarity): ${moles.toFixed(4)} mol ÷ ${volumeL.toFixed(3)} L = ${round2(exactAnswer).toFixed(2)} M`;
+      } else {
+        // Part 3: Normality (N)
+        unit = 'N';
+        formulaDisplay = 'N = Molarity (M) × n   [where n = equivalents per mole]';
+        const moles = massGrams / solute.molarMass;
+        const molarity = moles / volumeL;
+        exactAnswer = molarity * solute.n;
+        prompt = `A standardization procedure uses ${massGrams.toFixed(2)} g of ${solute.name} (${solute.formula}, Molar Mass = ${solute.molarMass.toFixed(2)} g/mol, n = ${solute.n} eq/mol) dissolved in ${solvent.name} to make ${volumePhrase} of solution. Encode the mass (g) and volumes (mL and L) in the simulator below, mix the solution, and calculate the Normality (N).`;
+        steps = `Encoded Values: Mass = ${massGrams.toFixed(2)} g | Volume = ${volumeMl.toFixed(1)} mL (${volumeL.toFixed(3)} L)\nStep 1 (Moles): ${massGrams.toFixed(2)} g ÷ ${solute.molarMass.toFixed(2)} g/mol = ${moles.toFixed(4)} mol\nStep 2 (Molarity): ${moles.toFixed(4)} mol ÷ ${volumeL.toFixed(3)} L = ${molarity.toFixed(4)} M\nStep 3 (Normality): ${molarity.toFixed(4)} M × ${solute.n} eq/mol = ${round2(exactAnswer).toFixed(2)} N`;
+      }
+
+      return {
+        partNumber,
+        runNumber,
+        solute,
+        solvent,
+        massGrams,
+        volumeMl,
+        volumeL,
+        unit,
+        formulaDisplay,
+        prompt,
+        exactAnswer: round2(exactAnswer),
+        steps,
+      };
+    }
+
+    /* =========================================================================
+       8. INTERACTIVE STUDENT-ENCODED SIMULATOR & DRAG-AND-DROP
+       ========================================================================= */
+    const soluteEl = document.getElementById('solute-draggable');
+    const beakerEl = document.getElementById('beaker-dropzone');
+    const encodeMassInput = document.getElementById('encode-mass-g');
+    const encodeVolMlInput = document.getElementById('encode-vol-ml');
+    const encodeVolLInput = document.getElementById('encode-vol-l');
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let encodedValuesValid = false;
+    let activeKeypadInput = encodeMassInput;
+
+    function updateSimulatorVisualsFromEncodedInputs() {
+      const p = state.currentProblem;
+      if (!p) return;
+
+      const userMass = parseFloat(encodeMassInput.value);
+      const userMl = parseFloat(encodeVolMlInput.value);
+      const userL = parseFloat(encodeVolLInput.value);
+
+      const safeMass = Number.isFinite(userMass) && userMass > 0 ? userMass : 0;
+      const safeMl = Number.isFinite(userMl) && userMl > 0 ? userMl : 0;
+      const safeL = Number.isFinite(userL) && userL > 0 ? userL : 0;
+
+      // Update Analytical Scale & Solute Weigh-Boat Mound proportionally
+      document.getElementById('scale-led-display').textContent = `${safeMass.toFixed(2)} g`;
+      document.getElementById('solute-mass-badge').textContent = `Encoded: ${safeMass.toFixed(2)} g`;
+      const peakY = Math.max(8, 44 - Math.min(safeMass, 100) * 0.36);
+      document.getElementById('solute-powder-mound').setAttribute('d', `M24 45 Q60 ${peakY.toFixed(1)} 96 45 Z`);
+
+      // Update Beaker Liquid Fill Level proportionally (clamped between 0 mL and 1000 mL)
+      document.getElementById('solvent-vol-label').textContent = `Encoded: ${safeMl.toFixed(1)} mL (${safeL.toFixed(3)} L)`;
+      document.getElementById('live-ratio-readout').textContent = `${safeMass.toFixed(2)} g / ${safeMl.toFixed(1)} mL`;
+
+      const fillRatio = Math.min(1, Math.max(0, safeMl / 1000));
+      const liquidTopY = Math.round(154 - fillRatio * 114); // Ranges from y=154 (empty) to y=40 (full)
+      const liquidRect = document.getElementById('beaker-liquid-rect');
+      const liquidWave = document.getElementById('beaker-liquid-wave');
+      liquidRect.setAttribute('y', String(liquidTopY));
+      liquidWave.setAttribute('d', `M30 ${liquidTopY} Q60 ${liquidTopY - 6} 90 ${liquidTopY} T150 ${liquidTopY} L150 ${liquidTopY + 12} L30 ${liquidTopY + 12} Z`);
+
+      // Validate Student-Encoded Mass (g), Volume (mL), and Volume (L) against problem values
+      const massOk = Number.isFinite(userMass) && Math.abs(userMass - p.massGrams) <= 0.05;
+      const mlOk = Number.isFinite(userMl) && Math.abs(userMl - p.volumeMl) <= 0.5;
+      const lOk = Number.isFinite(userL) && Math.abs(userL - p.volumeL) <= 0.005;
+
+      document.getElementById('status-mass-g').textContent = massOk ? '✅ g' : 'g';
+      document.getElementById('status-vol-ml').textContent = mlOk ? '✅ mL' : 'mL';
+      document.getElementById('status-vol-l').textContent = lOk ? '✅ L' : 'L';
+
+      encodedValuesValid = massOk && mlOk && lOk;
+      const msgEl = document.getElementById('encoding-validation-msg');
+      const simTag = document.getElementById('sim-state-tag');
+
+      if (state.soluteMixed) {
+        msgEl.textContent = '✓ Values encoded & mixed';
+        msgEl.className = 'text-[11px] font-bold text-emerald-400';
+        return;
+      }
+
+      if (encodedValuesValid) {
+        msgEl.textContent = '✓ All values verified! Ready to mix.';
+        msgEl.className = 'text-[11px] font-bold text-emerald-400';
+        document.getElementById('pour-solute-btn').disabled = false;
+        soluteEl.classList.remove('opacity-60');
+        simTag.textContent = 'Step 2: Drag Solute into Beaker';
+        simTag.className = 'px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-900 border border-sky-300';
+      } else {
+        const missing = [];
+        if (!massOk) missing.push('Mass (g)');
+        if (!mlOk) missing.push('Vol (mL)');
+        if (!lOk) missing.push('Vol (L)');
+        msgEl.textContent = `Check: ${missing.join(', ')}`;
+        msgEl.className = 'text-[11px] font-semibold text-amber-300';
+        document.getElementById('pour-solute-btn').disabled = true;
+        soluteEl.classList.add('opacity-60');
+        simTag.textContent = 'Step 1: Encode Mass & Volume';
+        simTag.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300';
+      }
+    }
+
+    function loadProblemIntoSimulator(problem) {
+      state.currentProblem = problem;
+      state.soluteMixed = false;
+      state.questionAnswered = false;
+      encodedValuesValid = false;
+
+      // Update HUD & Part Labels
+      const partTitles = {
+        1: 'Part 1 of 3: Concentration in Percent Weight by Volume (% w/v)',
+        2: 'Part 2 of 3: Concentration in Molarity (M)',
+        3: 'Part 3 of 3: Concentration in Normality (N)',
+      };
+      document.getElementById('hud-part-subtitle').textContent = partTitles[problem.partNumber];
+      document.getElementById('run-badge').textContent = `PART ${problem.partNumber} • RUN ${problem.runNumber} OF 3`;
+      document.getElementById('part-tag').textContent = `Part ${problem.partNumber} • ${problem.unit}`;
+      document.getElementById('formula-text').textContent = problem.formulaDisplay;
+      document.getElementById('question-prompt').textContent = problem.prompt;
+      document.getElementById('answer-unit-label').textContent = problem.unit;
+      document.getElementById('input-unit-addon').textContent = problem.unit;
+
+      // Clear & enable student Mass (g), Volume (mL), and Volume (L) encoding inputs
+      encodeMassInput.value = '';
+      encodeVolMlInput.value = '';
+      encodeVolLInput.value = '';
+      encodeMassInput.disabled = false;
+      encodeVolMlInput.disabled = false;
+      encodeVolLInput.disabled = false;
+      activeKeypadInput = encodeMassInput;
+      document.getElementById('active-keypad-target').textContent = 'Mass (g)';
+
+      // Reset Solute Boat visual
+      soluteEl.style.transform = 'translate(0px, 0px)';
+      soluteEl.classList.remove('pointer-events-none', 'opacity-45');
+      soluteEl.classList.add('opacity-60');
+      document.getElementById('solute-formula-label').textContent = problem.solute.formula;
+      document.getElementById('solute-name-label').textContent = problem.solute.name;
+      document.getElementById('solute-powder-mound').setAttribute('fill', '#f59e0b');
+      document.getElementById('pour-solute-btn').disabled = true;
+      document.getElementById('stir-solution-btn').disabled = true;
+      document.getElementById('glass-stir-rod').setAttribute('opacity', '0');
+
+      // Reset Solvent Beaker visual
+      document.getElementById('solvent-name-label').textContent = problem.solvent.name;
+      document.getElementById('beaker-liquid-rect').setAttribute('fill', problem.solvent.baseColor);
+      document.getElementById('beaker-liquid-wave').setAttribute('fill', problem.solvent.baseColor);
+      document.getElementById('readout-molar-mass').textContent = `${problem.solute.molarMass.toFixed(2)} g/mol`;
+
+      // Compound Reference Strip
+      document.getElementById('ref-compound-full').textContent = `${problem.solute.formula} (${problem.solute.name} • ${problem.solute.molarMass.toFixed(2)} g/mol)`;
+      const equivBadge = document.getElementById('ref-equiv-badge');
+      if (problem.partNumber === 3) {
+        equivBadge.classList.remove('hidden');
+        equivBadge.textContent = `Equivalents (n) = ${problem.solute.n} eq/mol`;
+      } else {
+        equivBadge.classList.add('hidden');
+      }
+
+      updateSimulatorVisualsFromEncodedInputs();
+
+      // Lock Final Answer Calculation Input until Solute is Mixed
+      const ansInput = document.getElementById('student-answer-input');
+      ansInput.value = '';
+      ansInput.disabled = true;
+      ansInput.placeholder = 'Encode mass & volume and mix solute first...';
+      document.getElementById('submit-answer-btn').disabled = true;
+      document.getElementById('mix-required-hint').classList.remove('hidden');
+      document.getElementById('feedback-box').classList.add('hidden');
+      encodeMassInput.focus();
+    }
+
+    function triggerStirAnimation() {
+      const rod = document.getElementById('glass-stir-rod');
+      const vessel = document.getElementById('beaker-vessel-container');
+      rod.setAttribute('opacity', '0.9');
+      rod.classList.remove('stirring-active');
+      vessel.classList.remove('beaker-swirling');
+      void rod.offsetWidth; // trigger reflow
+      rod.classList.add('stirring-active');
+      vessel.classList.add('beaker-swirling');
+      playPourAndSplashSound();
+    }
+
+    function executeMixSoluteIntoSolvent() {
+      if (state.soluteMixed || !state.currentProblem) return;
+      if (!encodedValuesValid) {
+        showToast('Please encode the accurate Mass (g), Volume (mL), and Volume (L) from the problem first!', '⚠️');
+        return;
+      }
+
+      state.soluteMixed = true;
+      const p = state.currentProblem;
+
+      // Play Sound & Stirring Effect
+      triggerStirAnimation();
+
+      // Animate Dissolving Granules & Effervescent Bubbles inside Beaker
+      const particleLayer = document.getElementById('dissolve-particles-layer');
+      particleLayer.innerHTML = '';
+      for (let i = 0; i < 18; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'dissolve-dot absolute w-2 h-2 rounded-full bg-amber-300 shadow';
+        dot.style.left = `${15 + Math.random() * 70}%`;
+        dot.style.top = '10px';
+        dot.style.animationDelay = `${Math.random() * 0.28}s`;
+        particleLayer.appendChild(dot);
+      }
+      for (let i = 0; i < 12; i++) {
+        const bubble = document.createElement('span');
+        bubble.className = 'solution-bubble absolute w-2 h-2 rounded-full border border-white/80 bg-white/40';
+        bubble.style.left = `${20 + Math.random() * 60}%`;
+        bubble.style.bottom = '14px';
+        bubble.style.animationDelay = `${0.2 + Math.random() * 0.5}s`;
+        particleLayer.appendChild(bubble);
+      }
+
+      // Update Beaker Solution Color
+      document.getElementById('beaker-liquid-rect').setAttribute('fill', p.solvent.mixedColor);
+      document.getElementById('beaker-liquid-wave').setAttribute('fill', p.solvent.mixedColor);
+
+      // Lock Mass/Volume inputs after mixing & set Solute Boat to "Poured"
+      encodeMassInput.disabled = true;
+      encodeVolMlInput.disabled = true;
+      encodeVolLInput.disabled = true;
+      soluteEl.style.transform = 'translate(0px, 0px)';
+      soluteEl.classList.add('opacity-45', 'pointer-events-none');
+      document.getElementById('pour-solute-btn').disabled = true;
+      document.getElementById('stir-solution-btn').disabled = false;
+      updateSimulatorVisualsFromEncodedInputs();
+
+      // Unlock Final Calculation Form
+      const simTag = document.getElementById('sim-state-tag');
+      simTag.textContent = 'Step 3: Solution Formed — Encode Final Answer';
+      simTag.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300';
+
+      const ansInput = document.getElementById('student-answer-input');
+      ansInput.disabled = false;
+      ansInput.placeholder = `Encode ${p.unit} (e.g., 4.25)`;
+      activeKeypadInput = ansInput;
+      document.getElementById('active-keypad-target').textContent = `Answer (${p.unit})`;
+      document.getElementById('submit-answer-btn').disabled = false;
+      document.getElementById('mix-required-hint').classList.add('hidden');
+      ansInput.focus();
+    }
+
+    // Live listeners on student-encoded Mass & Volume inputs
+    [encodeMassInput, encodeVolMlInput, encodeVolLInput].forEach((inp) => {
+      inp.addEventListener('input', updateSimulatorVisualsFromEncodedInputs);
+      inp.addEventListener('focus', () => {
+        activeKeypadInput = inp;
+        const labelMap = {
+          'encode-mass-g': 'Mass (g)',
+          'encode-vol-ml': 'Volume (mL)',
+          'encode-vol-l': 'Volume (L)',
+        };
+        document.getElementById('active-keypad-target').textContent = labelMap[inp.id] || 'Input';
+      });
+    });
+
+    document.getElementById('student-answer-input').addEventListener('focus', (e) => {
+      activeKeypadInput = e.target;
+      document.getElementById('active-keypad-target').textContent = `Answer (${state.currentProblem?.unit || ''})`;
+    });
+
+    // Toggleable On-Screen Touch/Pen Numeric Keypad
+    document.getElementById('toggle-keypad-btn').addEventListener('click', (e) => {
+      const panel = document.getElementById('onscreen-keypad-panel');
+      const wrapper = document.getElementById('encoding-inputs-wrapper');
+      const isHidden = panel.classList.contains('hidden');
+      if (isHidden) {
+        panel.classList.remove('hidden');
+        wrapper.classList.remove('lg:col-span-12');
+        wrapper.classList.add('lg:col-span-8');
+        e.currentTarget.setAttribute('aria-pressed', 'true');
+      } else {
+        panel.classList.add('hidden');
+        wrapper.classList.remove('lg:col-span-8');
+        wrapper.classList.add('lg:col-span-12');
+        e.currentTarget.setAttribute('aria-pressed', 'false');
+      }
+    });
+
+    document.getElementById('close-keypad-btn').addEventListener('click', () => {
+      document.getElementById('onscreen-keypad-panel').classList.add('hidden');
+      const wrapper = document.getElementById('encoding-inputs-wrapper');
+      wrapper.classList.remove('lg:col-span-8');
+      wrapper.classList.add('lg:col-span-12');
+      document.getElementById('toggle-keypad-btn').setAttribute('aria-pressed', 'false');
+    });
+
+    document.querySelectorAll('.kp-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!activeKeypadInput || activeKeypadInput.disabled) return;
+        const key = btn.getAttribute('data-key');
+        if (key === 'BACK') {
+          activeKeypadInput.value = activeKeypadInput.value.slice(0, -1);
+        } else if (key === '.') {
+          if (!activeKeypadInput.value.includes('.')) {
+            activeKeypadInput.value = (activeKeypadInput.value || '0') + '.';
+          }
+        } else {
+          activeKeypadInput.value += key;
+        }
+        activeKeypadInput.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    });
+
+    document.getElementById('stir-solution-btn').addEventListener('click', triggerStirAnimation);
+
+    // Unified Pointer Events for Mouse, Touch Screen & Stylus/Pen
+    soluteEl.addEventListener('pointerdown', (e) => {
+      if (state.soluteMixed) return;
+      if (!encodedValuesValid) {
+        showToast('Encode the accurate Mass (g), Volume (mL), and Volume (L) first before dragging!', '⚠️');
+        return;
+      }
+      isDragging = true;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      soluteEl.classList.add('dragging');
+      soluteEl.setPointerCapture(e.pointerId);
+    });
+
+    soluteEl.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - dragStartX;
+      const dy = e.clientY - dragStartY;
+      soluteEl.style.transform = `translate(${dx}px, ${dy}px) rotate(8deg)`;
+
+      // Check proximity/overlap with beaker dropzone
+      const sRect = soluteEl.getBoundingClientRect();
+      const bRect = beakerEl.getBoundingClientRect();
+      const overlap = !(sRect.right < bRect.left || sRect.left > bRect.right || sRect.bottom < bRect.top || sRect.top > bRect.bottom);
+      if (overlap) {
+        beakerEl.classList.add('drop-hover');
+      } else {
+        beakerEl.classList.remove('drop-hover');
+      }
+    });
+
+    soluteEl.addEventListener('pointerup', (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      soluteEl.classList.remove('dragging');
+      beakerEl.classList.remove('drop-hover');
+      try { soluteEl.releasePointerCapture(e.pointerId); } catch (_) {}
+
+      const sRect = soluteEl.getBoundingClientRect();
+      const bRect = beakerEl.getBoundingClientRect();
+      const overlap = !(sRect.right < bRect.left - 25 || sRect.left > bRect.right + 25 || sRect.bottom < bRect.top - 25 || sRect.top > bRect.bottom + 25);
+      if (overlap) {
+        executeMixSoluteIntoSolvent();
+      } else {
+        soluteEl.style.transform = 'translate(0px, 0px)';
+      }
+    });
+
+    // Keyboard & Button triggers for Solute Mixing
+    soluteEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        executeMixSoluteIntoSolvent();
+      }
+    });
+    document.getElementById('pour-solute-btn').addEventListener('click', executeMixSoluteIntoSolvent);
+
+    /* =========================================================================
+       9. ANSWER SUBMISSION, SCORING & PART CHECKPOINT SAVING
+       ========================================================================= */
+    function updateHudScores() {
+      const total = state.partScores[0] + state.partScores[1] + state.partScores[2];
+      document.getElementById('hud-total-score').textContent = total;
+
+      [1, 2, 3].forEach((pNum) => {
+        const pill = document.getElementById(`pill-part-${pNum}`);
+        pill.textContent = `Part ${pNum}: ${state.partScores[pNum - 1]}/3`;
+        if (state.partCompleted[pNum - 1]) {
+          pill.className = 'px-3 py-1 rounded-xl text-xs font-bold border bg-emerald-100 text-emerald-900 border-emerald-400';
+        } else if (state.currentPart === pNum) {
+          pill.className = 'px-3 py-1 rounded-xl text-xs font-bold border bg-sky-100 text-sky-900 border-sky-400';
+        } else {
+          pill.className = 'px-3 py-1 rounded-xl text-xs font-bold border bg-slate-100 text-slate-600 border-slate-300 opacity-65';
+        }
+      });
+
+      // Strictly enforce Save button availability ONLY right after completing a Part
+      const headerSaveBtn = document.getElementById('save-progress-btn');
+      headerSaveBtn.disabled = !state.canSaveNow;
+      headerSaveBtn.title = state.canSaveNow
+        ? 'Save your completed part progress to your device'
+        : 'Complete current part to enable saving';
+    }
+
+    document.getElementById('answer-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!state.soluteMixed || state.questionAnswered) return;
+
+      const rawVal = parseFloat(document.getElementById('student-answer-input').value);
+      if (Number.isNaN(rawVal)) {
+        showToast('Please enter a valid numeric value.', '⚠️');
+        return;
+      }
+
+      state.questionAnswered = true;
+      state.canSaveNow = false; // Mid-part: saving strictly disabled
+      updateHudScores();
+
+      const p = state.currentProblem;
+      const userRounded = round2(rawVal);
+      // Accept within +/- 0.02 rounding tolerance
+      const isCorrect = Math.abs(userRounded - p.exactAnswer) <= 0.02;
+
+      if (isCorrect) {
+        state.partScores[p.partNumber - 1] += 1;
+      }
+      updateHudScores();
+      playFeedbackTone(isCorrect);
+
+      state.history.push({
+        part: p.partNumber,
+        run: p.runNumber,
+        formula: p.solute.formula,
+        userAnswer: userRounded,
+        expectedAnswer: p.exactAnswer,
+        unit: p.unit,
+        correct: isCorrect,
+      });
+
+      // Show Feedback UI
+      const fbBox = document.getElementById('feedback-box');
+      const fbStatus = document.getElementById('feedback-status');
+      const fbPts = document.getElementById('feedback-points');
+      const fbExp = document.getElementById('feedback-explanation');
+      const nextBtn = document.getElementById('next-run-btn');
+
+      fbBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'bg-rose-50', 'border-rose-300');
+      if (isCorrect) {
+        fbBox.classList.add('bg-emerald-50', 'border-emerald-300');
+        fbStatus.textContent = '✅ Correct Calculation!';
+        fbStatus.className = 'font-extrabold text-base text-emerald-800';
+        fbPts.textContent = '+1 pt';
+      } else {
+        fbBox.classList.add('bg-rose-50', 'border-rose-300');
+        fbStatus.textContent = `❌ Incorrect (You entered ${userRounded.toFixed(2)} ${p.unit})`;
+        fbStatus.className = 'font-extrabold text-base text-rose-800';
+        fbPts.textContent = '0 pts';
+      }
+
+      fbExp.textContent = p.steps;
+      document.getElementById('student-answer-input').disabled = true;
+      document.getElementById('submit-answer-btn').disabled = true;
+
+      if (state.currentRunInPart < 3) {
+        nextBtn.textContent = `Proceed to Part ${state.currentPart} • Run ${state.currentRunInPart + 1} →`;
+      } else {
+        nextBtn.textContent = `Complete Part ${state.currentPart} & Claim Badge 🏆`;
+      }
+    });
+
+    document.getElementById('next-run-btn').addEventListener('click', () => {
+      if (state.currentRunInPart < 3) {
+        // Advance within current part
+        state.currentRunInPart += 1;
+        state.canSaveNow = false;
+        updateHudScores();
+        loadProblemIntoSimulator(generateRandomProblem(state.currentPart, state.currentRunInPart));
+      } else {
+        // Completed all 3 runs of current part!
+        const completedPartNum = state.currentPart;
+        state.partCompleted[completedPartNum - 1] = true;
+        state.canSaveNow = true; // Saving is now unlocked!
+        state.isPartCheckpoint = true;
+        updateHudScores();
+        playFanfareSound();
+
+        // Hide active workspace temporarily to celebrate Part Completion & Badge
+        document.getElementById('active-workspace-grid').classList.add('hidden');
+        const banner = document.getElementById('part-checkpoint-banner');
+        banner.classList.remove('hidden');
+
+        const partNames = {
+          1: 'Part 1: % w/v Specialist',
+          2: 'Part 2: Molarity Chemist',
+          3: 'Part 3: Normality Virtuoso',
+        };
+        document.getElementById('checkpoint-title').textContent = `${partNames[completedPartNum]} — Completed (${state.partScores[completedPartNum - 1]}/3)!`;
+        document.getElementById('checkpoint-desc').textContent = completedPartNum < 3
+          ? `Badge generated with "${state.student.name}". You can now save your progress file before starting Part ${completedPartNum + 1}.`
+          : `All 3 Parts completed! You can save your progress or view your Final Summary & PNG Certificate.`;
+
+        // Render mini badge preview in checkpoint banner
+        const badgeCanvas = createPartBadgeCanvas(completedPartNum, state.student.name, 220, 110);
+        const previewHolder = document.getElementById('checkpoint-badge-preview');
+        previewHolder.innerHTML = '';
+        badgeCanvas.className = 'rounded-xl shadow border border-emerald-300';
+        previewHolder.appendChild(badgeCanvas);
+
+        document.getElementById('checkpoint-next-btn').textContent = completedPartNum < 3
+          ? `Continue to Part ${completedPartNum + 1} →`
+          : 'View Final Summary & Download Certificate →';
+      }
+    });
+
+    document.getElementById('checkpoint-next-btn').addEventListener('click', () => {
+      document.getElementById('part-checkpoint-banner').classList.add('hidden');
+      state.isPartCheckpoint = false;
+
+      if (state.currentPart < 3) {
+        state.currentPart += 1;
+        state.currentRunInPart = 1;
+        state.canSaveNow = false; // Lock saving again while working through next part
+        updateHudScores();
+        document.getElementById('active-workspace-grid').classList.remove('hidden');
+        loadProblemIntoSimulator(generateRandomProblem(state.currentPart, 1));
+      } else {
+        finalizeActivityAndShowSummary();
+      }
+    });
+
+    /* =========================================================================
+       10. SAVE & LOAD PROGRESS (.JSON FILE ON DEVICE)
+       ========================================================================= */
+    function downloadProgressJson() {
+      if (!state.canSaveNow) {
+        showToast('Saving is only allowed right after completing a part!', '🔒');
+        return;
+      }
+      const payload = {
+        app: 'ConcentrationOfSolutionsLab_v1',
+        savedAt: new Date().toISOString(),
+        theme: state.theme,
+        student: state.student,
+        currentPart: state.currentPart,
+        currentRunInPart: state.currentRunInPart,
+        partScores: state.partScores,
+        partCompleted: state.partCompleted,
+        isCompleted: state.isCompleted,
+        history: state.history,
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const safeName = (state.student.name || 'Student').replace(/[^a-z0-9]/gi, '_');
+      a.href = url;
+      a.download = `ConcentrationLab_Progress_Part${state.currentPart}_${safeName}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Progress file saved to your device!', '💾');
+    }
+
+    document.getElementById('save-progress-btn').addEventListener('click', downloadProgressJson);
+    document.getElementById('checkpoint-save-btn').addEventListener('click', downloadProgressJson);
+
+    document.getElementById('load-progress-input').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (data.app !== 'ConcentrationOfSolutionsLab_v1' || !data.student) {
+            throw new Error('Invalid progress file format.');
+          }
+          state.student = data.student;
+          state.partScores = data.partScores || [0, 0, 0];
+          state.partCompleted = data.partCompleted || [false, false, false];
+          state.history = data.history || [];
+          if (data.theme) applyTheme(data.theme);
+
+          // Populate setup fields as well
+          document.getElementById('student-name').value = state.student.name || '';
+          document.getElementById('student-grade').value = state.student.grade || 'Grade 12';
+          document.getElementById('student-section').value = state.student.section || 'Kings';
+          if (state.student.selfieDataUrl) {
+            setSelfieDataUrl(state.student.selfieDataUrl, 'Restored Photo');
+          }
+
+          // Resume at next uncompleted part
+          document.getElementById('setup-stage').classList.add('hidden');
+          document.getElementById('hud-student-name').textContent = state.student.name;
+          document.getElementById('hud-grade-section').textContent = `${state.student.grade} • ${state.student.section}`;
+          document.getElementById('hud-avatar').src = state.student.selfieDataUrl || generateMonogramAvatar(state.student.name);
+
+          if (state.partCompleted[0] && state.partCompleted[1] && state.partCompleted[2]) {
+            state.currentPart = 3;
+            state.canSaveNow = true;
+            finalizeActivityAndShowSummary(false);
+            showToast('Completed progress loaded! Viewing summary.', '📂');
+            return;
+          }
+
+          const nextPart = !state.partCompleted[0] ? 1 : !state.partCompleted[1] ? 2 : 3;
+          state.currentPart = nextPart;
+          state.currentRunInPart = 1;
+          state.canSaveNow = false;
+
+          document.getElementById('lab-stage').classList.remove('hidden');
+          document.getElementById('part-checkpoint-banner').classList.add('hidden');
+          document.getElementById('active-workspace-grid').classList.remove('hidden');
+          updateHudScores();
+          loadProblemIntoSimulator(generateRandomProblem(nextPart, 1));
+          showToast(`Progress restored! Resuming at Part ${nextPart}.`, '📂');
+        } catch (err) {
+          showToast('Could not load saved file. Ensure it is a valid lab JSON file.', '❌');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    /* =========================================================================
+       11. CUSTOM PART BADGES & MASTER BADGE RENDERING
+       ========================================================================= */
+    function createPartBadgeCanvas(partNum, studentName, width = 320, height = 150) {
+      const c = document.createElement('canvas');
+      c.width = width;
+      c.height = height;
+      const ctx = c.getContext('2d');
+
+      const palettes = {
+        1: { bg1: '#0284c7', bg2: '#1e3a8a', ring: '#38bdf8', title: 'PART 1 BADGE', subtitle: '% w/v Specialist' },
+        2: { bg1: '#059669', bg2: '#064e3b', ring: '#34d399', title: 'PART 2 BADGE', subtitle: 'Molarity Chemist' },
+        3: { bg1: '#7c3aed', bg2: '#3b0764', ring: '#c084fc', title: 'PART 3 BADGE', subtitle: 'Normality Virtuoso' },
+      };
+      const pal = palettes[partNum];
+
+      // Rounded card background
+      const grad = ctx.createLinearGradient(0, 0, width, height);
+      grad.addColorStop(0, pal.bg1);
+      grad.addColorStop(1, pal.bg2);
+      ctx.fillStyle = grad;
+      roundRectPath(ctx, 2, 2, width - 4, height - 4, 18);
+      ctx.fill();
+
+      ctx.strokeStyle = pal.ring;
+      ctx.lineWidth = 3;
+      roundRectPath(ctx, 6, 6, width - 12, height - 12, 14);
+      ctx.stroke();
+
+      // Medal Emblem on Left
+      const medalX = width * 0.2;
+      const medalY = height * 0.5;
+      const medalR = Math.min(width, height) * 0.28;
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath();
+      ctx.arc(medalX, medalY, medalR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#fef08a';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      ctx.fillStyle = '#451a03';
+      ctx.font = `800 ${Math.round(medalR * 0.85)}px "JetBrains Mono", monospace`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`P${partNum}`, medalX, medalY + 1);
+
+      // Text on Right
+      const textX = width * 0.39;
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#fde047';
+      ctx.font = `800 ${Math.round(height * 0.11)}px Inter, sans-serif`;
+      ctx.fillText(pal.title, textX, height * 0.27);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `700 ${Math.round(height * 0.135)}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillText(pal.subtitle, textX, height * 0.48);
+
+      // Inscribed Student Name
+      ctx.fillStyle = '#e0f2fe';
+      ctx.font = `600 ${Math.round(height * 0.11)}px Inter, sans-serif`;
+      const displayName = (studentName || 'Student').slice(0, 24);
+      ctx.fillText(`Awarded to: ${displayName}`, textX, height * 0.72);
+
+      return c;
+    }
+
+    function drawMasterBadgeSeal(ctx, cx, cy, radius) {
+      ctx.save();
+      // Starburst rosette
+      const spikes = 16;
+      ctx.beginPath();
+      for (let i = 0; i < spikes * 2; i++) {
+        const r = i % 2 === 0 ? radius : radius * 0.82;
+        const angle = (i * Math.PI) / spikes;
+        const x = cx + Math.cos(angle) * r;
+        const y = cy + Math.sin(angle) * r;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      const g = ctx.createRadialGradient(cx, cy, radius * 0.1, cx, cy, radius);
+      g.addColorStop(0, '#fef08a');
+      g.addColorStop(0.6, '#f59e0b');
+      g.addColorStop(1, '#b45309');
+      ctx.fillStyle = g;
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+
+      // Inner Ring
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius * 0.68, 0, Math.PI * 2);
+      ctx.fillStyle = '#78350f';
+      ctx.fill();
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // MASTER Text
+      ctx.fillStyle = '#fef08a';
+      ctx.font = `900 ${Math.round(radius * 0.34)}px "Plus Jakarta Sans", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('MASTER', cx, cy - 3);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `700 ${Math.round(radius * 0.2)}px "JetBrains Mono", monospace`;
+      ctx.fillText('9/9 PERFECT', cx, cy + radius * 0.3);
+      ctx.restore();
+    }
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    /* =========================================================================
+       12. FINAL SUMMARY GENERATOR & HIGH-RES PNG CERTIFICATE EXPORT
+       ========================================================================= */
+    function finalizeActivityAndShowSummary(incrementDb = true) {
+      state.isCompleted = true;
+      state.canSaveNow = true;
+      updateHudScores();
+
+      const totalScore = state.partScores[0] + state.partScores[1] + state.partScores[2];
+      const isPassed = totalScore >= 7;
+      const isMaster = totalScore === 9;
+
+      let completionCount = getCompletionDatabase().totalCompletions;
+      if (incrementDb) {
+        completionCount = recordCompletionInDatabase({
+          name: state.student.name,
+          grade: state.student.grade,
+          section: state.student.section,
+          score: totalScore,
+          passed: isPassed,
+          master: isMaster,
+          completedAt: new Date().toISOString(),
+        });
+      }
+
+      // Switch Stage
+      document.getElementById('lab-stage').classList.add('hidden');
+      document.getElementById('summary-stage').classList.remove('hidden');
+
+      // Populate Quick Metric Cards
+      document.getElementById('summary-score-display').textContent = `${totalScore} / 9`;
+      const passEl = document.getElementById('summary-pass-display');
+      passEl.textContent = isPassed ? 'PASSED' : 'NOT PASSED';
+      passEl.className = `font-display text-2xl font-extrabold mt-1 ${isPassed ? 'text-emerald-600' : 'text-rose-600'}`;
+
+      const awardEl = document.getElementById('summary-award-display');
+      awardEl.textContent = isMaster ? '🏆 MASTER (0 Errors)' : isPassed ? '🎖️ Lab Certified' : 'Keep Practicing';
+      document.getElementById('summary-db-display').textContent = `${completionCount} ${completionCount === 1 ? 'time' : 'times'}`;
+
+      renderSummaryPngCanvas({
+        totalScore,
+        isPassed,
+        isMaster,
+        completionCount,
+      });
+    }
+
+    function renderSummaryPngCanvas({ totalScore, isPassed, isMaster, completionCount }) {
+      const canvas = document.getElementById('summary-export-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+
+      // 1. Background & Decorative Frame
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, '#f8fafc');
+      bgGrad.addColorStop(1, '#e2e8f0');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Outer Ornamental Border
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 10;
+      roundRectPath(ctx, 22, 22, W - 44, H - 44, 24);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#0284c7';
+      ctx.lineWidth = 3;
+      roundRectPath(ctx, 36, 36, W - 72, H - 72, 18);
+      ctx.stroke();
+
+      // 2. Top Banner Header
+      const headerGrad = ctx.createLinearGradient(36, 36, W - 36, 175);
+      headerGrad.addColorStop(0, '#0f172a');
+      headerGrad.addColorStop(1, '#1e3a8a');
+      ctx.fillStyle = headerGrad;
+      roundRectPath(ctx, 48, 48, W - 96, 128, 16);
+      ctx.fill();
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = '800 18px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('VIRTUAL CHEMISTRY LABORATORY • OFFICIAL ASSESSMENT SUMMARY', 82, 92);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 36px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Concentration of Solutions (% w/v, Molarity, Normality)', 82, 140);
+
+      // 3. Left Panel: Student Selfie + Master Badge Overlay
+      const selfieX = 68;
+      const selfieY = 205;
+      const selfieW = 290;
+      const selfieH = 260;
+
+      ctx.fillStyle = '#ffffff';
+      roundRectPath(ctx, selfieX - 8, selfieY - 8, selfieW + 16, selfieH + 16, 20);
+      ctx.fill();
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      const drawRestOfCertificate = () => {
+        // Place MASTER Badge directly ON the selfie picture if student earned 9/9 without errors!
+        if (isMaster) {
+          drawMasterBadgeSeal(ctx, selfieX + selfieW - 44, selfieY + selfieH - 44, 62);
+        }
+
+        // Database Attempt Counter Pill below Selfie
+        ctx.fillStyle = '#0f172a';
+        roundRectPath(ctx, selfieX - 8, selfieY + selfieH + 22, selfieW + 16, 56, 14);
+        ctx.fill();
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '700 13px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('LOCAL DATABASE RECORD', selfieX + selfieW / 2, selfieY + selfieH + 42);
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = '800 18px "JetBrains Mono", monospace';
+        ctx.fillText(`Completed: ${completionCount} ${completionCount === 1 ? 'time' : 'times'}`, selfieX + selfieW / 2, selfieY + selfieH + 66);
+
+        // 4. Right Panel: Student Details & Score Breakdown
+        const infoX = 400;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#475569';
+        ctx.font = '700 15px Inter, sans-serif';
+        ctx.fillText('STUDENT NAME', infoX, 224);
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '800 34px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(state.student.name || 'Student', infoX, 262);
+
+        ctx.fillStyle = '#334155';
+        ctx.font = '700 20px Inter, sans-serif';
+        ctx.fillText(`${state.student.grade}  •  Section: ${state.student.section}`, infoX, 296);
+
+        // PASSED / NOT PASSED Status Stamp
+        const statusBoxX = 870;
+        const statusBoxY = 205;
+        ctx.fillStyle = isPassed ? '#dcfce7' : '#fee2e2';
+        roundRectPath(ctx, statusBoxX, statusBoxY, 260, 102, 18);
+        ctx.fill();
+        ctx.strokeStyle = isPassed ? '#16a34a' : '#dc2626';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = isPassed ? '#15803d' : '#b91c1c';
+        ctx.font = '900 34px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(isPassed ? 'PASSED' : 'NOT PASSED', statusBoxX + 130, statusBoxY + 52);
+
+        ctx.font = '700 15px "JetBrains Mono", monospace';
+        ctx.fillText(`Total Score: ${totalScore} / 9`, statusBoxX + 130, statusBoxY + 82);
+
+        // Score Breakdown Cards (Part 1, Part 2, Part 3)
+        const partLabels = [
+          { title: 'Part 1 (% w/v)', score: state.partScores[0] },
+          { title: 'Part 2 (Molarity)', score: state.partScores[1] },
+          { title: 'Part 3 (Normality)', score: state.partScores[2] },
+        ];
+        partLabels.forEach((item, idx) => {
+          const bx = infoX + idx * 248;
+          const by = 330;
+          ctx.fillStyle = '#ffffff';
+          roundRectPath(ctx, bx, by, 232, 96, 16);
+          ctx.fill();
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#475569';
+          ctx.font = '700 15px Inter, sans-serif';
+          ctx.fillText(item.title, bx + 18, by + 32);
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '800 30px "JetBrains Mono", monospace';
+          ctx.fillText(`${item.score} / 3 pts`, bx + 18, by + 72);
+        });
+
+        // Master Award Banner if earned
+        if (isMaster) {
+          ctx.fillStyle = '#fef3c7';
+          roundRectPath(ctx, infoX, 446, 728, 56, 14);
+          ctx.fill();
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#92400e';
+          ctx.font = '800 20px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('🏆 MASTER DISTINCTION EARNED — 100% ACCURACY WITH ZERO ERRORS!', infoX + 364, 480);
+        } else {
+          ctx.fillStyle = '#f1f5f9';
+          roundRectPath(ctx, infoX, 446, 728, 56, 14);
+          ctx.fill();
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#475569';
+          ctx.font = '600 17px Inter, sans-serif';
+          ctx.fillText(
+            isPassed
+              ? 'Passing Standard Achieved (Minimum 7/9 Required). Complete with 9/9 for Master Badge.'
+              : 'Minimum passing score is 7/9. Review solutions and try again to earn full certification.',
+            infoX + 364,
+            480
+          );
+        }
+
+        // 5. Bottom Section: Earned Part Badges with Student's Name Inscribed
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('EARNED PART COMPLETION BADGES', 68, 578);
+
+        [1, 2, 3].forEach((partNum, idx) => {
+          const badgeCanvas = createPartBadgeCanvas(partNum, state.student.name, 336, 152);
+          ctx.drawImage(badgeCanvas, 68 + idx * 364, 595);
+        });
+
+        // Timestamp Footer
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#64748b';
+        ctx.font = '600 13px "JetBrains Mono", monospace';
+        ctx.fillText(`Generated on ${new Date().toLocaleString()} • Theme: ${state.theme.toUpperCase()}`, W - 68, H - 46);
+      };
+
+      // Load Selfie Image into Canvas
+      const img = new Image();
+      img.onload = () => {
+        ctx.save();
+        roundRectPath(ctx, selfieX, selfieY, selfieW, selfieH, 14);
+        ctx.clip();
+        ctx.drawImage(img, selfieX, selfieY, selfieW, selfieH);
+        ctx.restore();
+        drawRestOfCertificate();
+      };
+      img.onerror = () => {
+        drawRestOfCertificate();
+      };
+      img.src = state.student.selfieDataUrl || generateMonogramAvatar(state.student.name);
+    }
+
+    function triggerSummaryPngDownload() {
+      const canvas = document.getElementById('summary-export-canvas');
+      const dataUrl = canvas.toDataURL('image/png');
+      const a = document.createElement('a');
+      const safeName = (state.student.name || 'Student').replace(/[^a-z0-9]/gi, '_');
+      a.href = dataUrl;
+      a.download = `Concentration_Summary_${safeName}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('Summary PNG downloaded! Ready for uploading.', '⬇️');
+    }
+
+    document.getElementById('download-summary-btn').addEventListener('click', triggerSummaryPngDownload);
+    document.getElementById('download-summary-btn-bottom').addEventListener('click', triggerSummaryPngDownload);
+
+    /* =========================================================================
+       13. EVENT LISTENERS & INITIALIZATION
+       ========================================================================= */
+    document.getElementById('theme-selector').addEventListener('change', (e) => {
+      applyTheme(e.target.value);
+      if (state.isCompleted) {
+        const totalScore = state.partScores[0] + state.partScores[1] + state.partScores[2];
+        renderSummaryPngCanvas({
+          totalScore,
+          isPassed: totalScore >= 7,
+          isMaster: totalScore === 9,
+          completionCount: getCompletionDatabase().totalCompletions,
+        });
+      }
+    });
+
+    document.getElementById('toggle-sound-btn').addEventListener('click', (e) => {
+      state.soundEnabled = !state.soundEnabled;
+      const btn = e.currentTarget;
+      btn.setAttribute('aria-pressed', String(state.soundEnabled));
+      document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = state.soundEnabled ? 'Sound On' : 'Muted';
+      if (state.soundEnabled) playFeedbackTone(true);
+    });
+
+    document.getElementById('read-aloud-btn').addEventListener('click', speakCurrentPrompt);
+
+    document.getElementById('begin-lab-btn').addEventListener('click', () => {
+      const nameInput = document.getElementById('student-name').value.trim();
+      if (!nameInput) {
+        showToast('Please enter your Student Full Name before entering the lab.', '✍️');
+        document.getElementById('student-name').focus();
+        return;
+      }
+
+      state.student.name = nameInput;
+      state.student.grade = document.getElementById('student-grade').value;
+      state.student.section = document.getElementById('student-section').value;
+      if (!state.student.selfieDataUrl) {
+        state.student.selfieDataUrl = generateMonogramAvatar(nameInput);
+      }
+
+      stopWebcamStream();
+      ensureAudioContext();
+
+      // Reset Session Progress
+      state.currentPart = 1;
+      state.currentRunInPart = 1;
+      state.partScores = [0, 0, 0];
+      state.partCompleted = [false, false, false];
+      state.canSaveNow = false;
+      state.isCompleted = false;
+      state.history = [];
+
+      document.getElementById('setup-stage').classList.add('hidden');
+      document.getElementById('lab-stage').classList.remove('hidden');
+      document.getElementById('hud-student-name').textContent = state.student.name;
+      document.getElementById('hud-grade-section').textContent = `${state.student.grade} • ${state.student.section}`;
+      document.getElementById('hud-avatar').src = state.student.selfieDataUrl;
+
+      updateHudScores();
+      loadProblemIntoSimulator(generateRandomProblem(1, 1));
+    });
+
+    document.getElementById('restart-lab-btn').addEventListener('click', () => {
+      document.getElementById('summary-stage').classList.add('hidden');
+      document.getElementById('setup-stage').classList.remove('hidden');
+      const db = getCompletionDatabase();
+      document.getElementById('setup-db-count').textContent = `${db.totalCompletions} ${db.totalCompletions === 1 ? 'time' : 'times'} completed`;
+    });
+
+    // Window Onload Bootstrapping
+    window.onload = function () {
+      const db = getCompletionDatabase();
+      document.getElementById('setup-db-count').textContent = `${db.totalCompletions} ${db.totalCompletions === 1 ? 'time' : 'times'} completed`;
+      applyTheme('aurora');
+      animateThemeLoop();
+    };
+  </script>
+</body>
+</html>
